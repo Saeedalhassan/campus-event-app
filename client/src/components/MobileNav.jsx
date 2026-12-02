@@ -76,10 +76,12 @@ export default function MobileNav() {
                     <span style={styles.menuIcon}>📊</span>
                     <span>Dashboard</span>
                   </Link>
+                  {user.role !== 'student' && (
                   <Link to="/create-event" style={styles.menuItem} onClick={() => setMenuOpen(false)}>
                     <span style={styles.menuIcon}>➕</span>
                     <span>Create Event</span>
                   </Link>
+                 )}
                   <Link to={`/profile/${user.id}`} style={styles.menuItem} onClick={() => setMenuOpen(false)}>
                     <span style={styles.menuIcon}>👤</span>
                     <span>My Profile</span>

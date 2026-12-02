@@ -47,7 +47,9 @@ export default function Navbar() {
             <Link to="/dashboard" style={styles.link}>Dashboard</Link>
             <Link to="/calendar" style={styles.link}>📅 Calendar</Link>
             <Link to="/leaderboard" style={styles.link}>🏆 Leaderboard</Link>
+            {user.role !== 'student' && (
             <Link to="/create-event" style={styles.createBtn}>+ Create Event</Link>
+            )}
             <Link to={`/profile/${user.id}`} style={styles.link}>👤 {user.name}</Link>
             {user.role === 'admin' && (
               <Link to="/admin" style={{ ...styles.link, color: '#4CAF50', fontWeight: 'bold' }}>🛡️ Admin</Link>

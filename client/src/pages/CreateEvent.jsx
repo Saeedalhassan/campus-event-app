@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createEvent, uploadImage } from '../services/api';
 import { useTheme } from '../context/ThemeContext';
@@ -11,6 +11,12 @@ export default function CreateEvent() {
   const navigate = useNavigate();
   const { colors } = useTheme();
   const { user } = useAuth
+
+  useEffect(() => {
+    if (!user) return navigate('/login');
+    if (user.role === 'student') return navigate('/');
+  }, [user]);
+
   const [form, setForm] = useState({ title: '', description: '', location: '', start_time: '', end_time: '', category: 'Tech', image_url: '' });
   const [imageFile, setImageFile] = useState(null);
   const [preview, setPreview] = useState(null);

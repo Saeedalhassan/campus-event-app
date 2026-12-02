@@ -22,8 +22,8 @@ export default function HeroSection() {
             Find events, RSVP, and never miss out again.
           </p>
           <div style={styles.buttons}>
-            <button style={styles.primaryBtn} onClick={() => navigate(user ? '/create-event' : '/login')}>
-              {user ? 'Create Event' : 'Get Started'}
+            <button style={styles.primaryBtn} onClick={() => navigate(user ? '/' : '/login')}>
+            {user ? 'Browse Events' : 'Get Started'}
             </button>
             <button style={styles.secondaryBtn} onClick={() => {
   const section = document.getElementById('events-section');
