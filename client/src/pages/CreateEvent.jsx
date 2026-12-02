@@ -3,12 +3,14 @@ import { useNavigate } from 'react-router-dom';
 import { createEvent, uploadImage } from '../services/api';
 import { useTheme } from '../context/ThemeContext';
 import { toast } from 'react-toastify';
+import { useAuth } from '../context/AuthContext';
 
 const CATEGORIES = ['Tech', 'Sports', 'Arts', 'Music', 'Academic', 'Social'];
 
 export default function CreateEvent() {
   const navigate = useNavigate();
   const { colors } = useTheme();
+  const { user } = useAuth
   const [form, setForm] = useState({ title: '', description: '', location: '', start_time: '', end_time: '', category: 'Tech', image_url: '' });
   const [imageFile, setImageFile] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -21,6 +23,10 @@ export default function CreateEvent() {
   };
 
   const handleSubmit = async () => {
+
+    if (user?.role === 'student') {
+      return toast.error('Only organizers can create events. Contact admin to upgrade your account.');
+    }
     if (!form.title || !form.location || !form.start_time) {
       return toast.error('Please fill in all required fields');
     }
