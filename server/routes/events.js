@@ -43,6 +43,23 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET MY EVENTS (organizer)
+router.get('/my-events', auth, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT e.*, u.name as organizer_name 
+       FROM events e 
+       JOIN users u ON e.organizer_id = u.id 
+       WHERE e.organizer_id = $1 
+       ORDER BY e.created_at DESC`,
+      [req.user.id]
+    );
+    res.json(result.rows);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 // GET SINGLE EVENT
 router.get('/:id', async (req, res) => {
   try {

@@ -73,3 +73,5 @@ export const getFollowing = (userId) => API.get(`/follows/following/${userId}`);
 
 export const getLeaderboard = () => API.get('/leaderboard');
 export default API
+
+export const getMyEvents = () => API.get('/events/my-events');
