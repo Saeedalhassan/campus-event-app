@@ -75,3 +75,12 @@ export const getLeaderboard = () => API.get('/leaderboard');
 export default API
 
 export const getMyEvents = () => API.get('/events/my-events');
+
+export const adminGetStats = () => API.get('/admin/stats');
+export const adminGetUsers = () => API.get('/admin/users');
+export const adminGetEvents = () => API.get('/admin/events');
+export const adminApproveEvent = (id) => API.put(`/admin/events/${id}/approve`);
+export const adminRejectEvent = (id, reason) => API.put(`/admin/events/${id}/reject`, { reason });
+export const adminDeleteEvent = (id) => API.delete(`/admin/events/${id}`);
+export const adminDeleteUser = (id) => API.delete(`/admin/users/${id}`);
+export const adminChangeRole = (id, role) => API.put(`/admin/users/${id}/role`, { role });
