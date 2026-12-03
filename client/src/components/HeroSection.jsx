@@ -23,9 +23,9 @@ export default function HeroSection() {
           </p>
           <div style={styles.buttons}>
             <button style={styles.primaryBtn} onClick={() => navigate(user ? '/' : '/login')}>
-            {user ? 'Browse Events' : 'Get Started'}
-            </button>
-            <button style={styles.secondaryBtn} onClick={() => {
+  {user ? 'Get Started' : 'Get Started'}
+</button>
+<button style={styles.secondaryBtn} onClick={() => {
   const section = document.getElementById('events-section');
   if (section) {
     section.scrollIntoView({ behavior: 'smooth' });
