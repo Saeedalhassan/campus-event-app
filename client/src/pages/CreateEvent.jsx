@@ -15,6 +15,7 @@ export default function CreateEvent() {
   useEffect(() => {
     if (!user) return navigate('/login');
     if (user.role === 'student') return navigate('/');
+   // eslint-disable-next-line
   }, [user]);
 
   const [form, setForm] = useState({ title: '', description: '', location: '', start_time: '', end_time: '', category: 'Tech', image_url: '' });

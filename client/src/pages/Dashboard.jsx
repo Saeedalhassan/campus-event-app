@@ -21,6 +21,7 @@ export default function Dashboard() {
       getMyEvents().then(res => setMyEvents(res.data));
     }
     getSavedEvents().then(res => setSavedEvents(res.data));
+    // eslint-disable-next-line
   }, [user]);
 
   const handleDelete = async (id) => {

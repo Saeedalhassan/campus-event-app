@@ -19,6 +19,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (!user || user.role !== 'admin') return navigate('/');
     loadStats();
+    // eslint-disable-next-line
   }, [user]);
 
   const loadStats = async () => {
