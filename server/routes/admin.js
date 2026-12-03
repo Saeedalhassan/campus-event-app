@@ -4,15 +4,15 @@ const pool = require('../config/db');
 const auth = require('../middleware/auth');
 
 // Admin middleware
-const isAdmin = (req, res, next) => {
-  if (req.user.role !== 'admin') {
-    return res.status(403).json({ message: 'Admin access required' });
+const adminOnly = (req, res, next) => {
+  if (!req.user || req.user.role !== 'admin') {
+    return res.status(403).json({ message: 'Admin only' });
   }
   next();
 };
 
 // GET STATS
-router.get('/stats', auth, isAdmin, async (req, res) => {
+router.get('/stats', auth, adminOnly, async (req, res) => {
   try {
     const users = await pool.query('SELECT COUNT(*) FROM users');
     const events = await pool.query('SELECT COUNT(*) FROM events');
@@ -85,12 +85,27 @@ router.delete('/events/:id', auth, isAdmin, async (req, res) => {
 });
 
 // CHANGE USER ROLE
-router.put('/users/:id/role', auth, isAdmin, async (req, res) => {
-  const { role } = req.body;
+router.put('/events/:id/approve', auth, adminOnly, async (req, res) => {
   try {
-    await pool.query('UPDATE users SET role=$1 WHERE id=$2', [role, req.params.id]);
-    res.json({ message: 'Role updated' });
+    const result = await pool.query(
+      `UPDATE events SET status='approved', rejection_reason=NULL 
+       WHERE id=$1 RETURNING *`,
+      [req.params.id]
+    );
+    if (!result.rows[0]) {
+      return res.status(404).json({ message: 'Event not found' });
+    }
+    const event = result.rows[0];
+    if (event.organizer_id) {
+      await createNotification(
+        event.organizer_id,
+        `✅ Your event "${event.title}" has been approved and is now live!`,
+        `/events/${event.id}`
+      );
+    }
+    res.json({ message: 'Event approved successfully' });
   } catch (err) {
+    console.error('Approve error:', err);
     res.status(500).json({ message: err.message });
   }
 });
