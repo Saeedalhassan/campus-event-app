@@ -189,7 +189,7 @@ export default function AdminDashboard() {
                         placeholder="Write rejection reason..."
                         style={{ ...styles.rejectInput, background: colors.input, color: colors.text, borderColor: colors.border }}
                         value={rejectReason}
-                        onChange={e => setRejectReason(e.target.value)}
+                        onChange={evt => setRejectReason(evt.target.value)}
                       />
                       <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.3rem' }}>
                         <button style={styles.rejectBtn} onClick={() => handleReject(e.id)}>
