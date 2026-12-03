@@ -12,11 +12,12 @@ export default function CreateEvent() {
   const { colors } = useTheme();
   const { user } = useAuth
 
-  useEffect(() => {
-    if (!user) return navigate('/login');
-    if (user.role === 'student') return navigate('/');
-   // eslint-disable-next-line
-  }, [user]);
+ useEffect(() => {
+  if (user === undefined) return;
+  if (user === null) return navigate('/login');
+  if (user.role === 'student') return navigate('/');
+  // eslint-disable-next-line
+}, [user]);
 
   const [form, setForm] = useState({ title: '', description: '', location: '', start_time: '', end_time: '', category: 'Tech', image_url: '' });
   const [imageFile, setImageFile] = useState(null);
