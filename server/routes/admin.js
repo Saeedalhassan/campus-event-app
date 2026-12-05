@@ -31,7 +31,7 @@ router.get('/stats', auth, adminOnly, async (req, res) => {
 });
 
 // GET ALL USERS
-router.get('/users', auth, isAdmin, async (req, res) => {
+router.get('/users', auth, adminOnly, async (req, res) => {
   try {
     const result = await pool.query(
       'SELECT id, name, email, role, created_at FROM users ORDER BY created_at DESC'
@@ -43,7 +43,7 @@ router.get('/users', auth, isAdmin, async (req, res) => {
 });
 
 // DELETE USER
-router.delete('/users/:id', auth, isAdmin, async (req, res) => {
+router.delete('/users/:id', auth, adminOnly, async (req, res) => {
   try {
     await pool.query('DELETE FROM comments WHERE user_id=$1', [req.params.id]);
     await pool.query('DELETE FROM rsvps WHERE user_id=$1', [req.params.id]);
@@ -58,7 +58,7 @@ router.delete('/users/:id', auth, isAdmin, async (req, res) => {
 });
 
 // GET ALL EVENTS
-router.get('/events', auth, isAdmin, async (req, res) => {
+router.get('/events', auth, adminOnly, async (req, res) => {
   try {
     const result = await pool.query(
       `SELECT e.*, u.name as organizer_name 
@@ -73,7 +73,7 @@ router.get('/events', auth, isAdmin, async (req, res) => {
 });
 
 // DELETE ANY EVENT
-router.delete('/events/:id', auth, isAdmin, async (req, res) => {
+router.delete('/events/:id', auth, adminOnly, async (req, res) => {
   try {
     await pool.query('DELETE FROM comments WHERE event_id=$1', [req.params.id]);
     await pool.query('DELETE FROM rsvps WHERE event_id=$1', [req.params.id]);
