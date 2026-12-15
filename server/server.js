@@ -19,6 +19,7 @@ const analyticsRoutes = require('./routes/analytics');
 const followsRoutes = require('./routes/follows');
 const leaderboardRoutes = require('./routes/leaderboard');
 const { startReminderJob } = require('./config/reminder');
+const authExtraRoutes = require('./routes/authExtra');
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use(cors());
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+app.use('/api/auth', authExtraRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/rsvps', rsvpRoutes);

@@ -1,22 +1,53 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { loginUser, registerUser } from '../services/api';
+import API from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { toast } from 'react-toastify';
+import { FACULTIES, LEVELS } from '../data/uds';
+
+const EMPTY = {
+  name: '', email: '', password: '', role: 'student',
+  faculty: '', department: '', level: '', index_number: '', phone: '',
+  body_type: '', body_value: '', note: ''
+};
 
 export default function Login() {
   const [isLogin, setIsLogin] = useState(true);
-  const [form, setForm] = useState({ name: '', email: '', password: '', role: 'student' });
-  const { login } = useAuth();
+  const [form, setForm] = useState(EMPTY);
+  const [unions, setUnions] = useState([]);
+  const { login, refreshUser } = useAuth();
   const { colors } = useTheme();
   const navigate = useNavigate();
 
+  useEffect(() => {
+    API.get('/auth/unions-list').then(res => setUnions(res.data)).catch(() => {});
+  }, []);
+
+  const departments = FACULTIES.find(f => f.name === form.faculty)?.departments || [];
+  const field = { ...styles.input, background: colors.input, color: colors.text, borderColor: colors.border };
+  const set = (key, value) => setForm({ ...form, [key]: value });
+
+  const handleBodyType = (type) => {
+    let value = '';
+    if (type === 'src') value = 'SRC';
+    if (type === 'faculty') value = form.faculty;
+    if (type === 'department') value = form.department;
+    setForm({ ...form, body_type: type, body_value: value });
+  };
+
   const handleSubmit = async () => {
     try {
-      const res = isLogin ? await loginUser(form) : await registerUser(form);
+      const payload = { ...form };
+      if (payload.role === 'organizer') {
+        if (payload.body_type === 'faculty') payload.body_value = payload.faculty;
+        if (payload.body_type === 'department') payload.body_value = payload.department;
+      }
+      const res = isLogin ? await loginUser(payload) : await registerUser(payload);
       login(res.data.token, res.data.user);
-      toast.success('Welcome!');
+      await refreshUser();
+      toast.success(isLogin ? 'Welcome back!' : 'Account created! Verification is pending.');
       navigate('/');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Something went wrong');
@@ -49,24 +80,64 @@ export default function Login() {
         </div>
 
         {!isLogin && (
-          <input placeholder="Full Name"
-            style={{ ...styles.input, background: colors.input, color: colors.text, borderColor: colors.border }}
-            value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+          <input placeholder="Full Name" style={field}
+            value={form.name} onChange={e => set('name', e.target.value)} />
         )}
-        <input placeholder="Email" type="email"
-          style={{ ...styles.input, background: colors.input, color: colors.text, borderColor: colors.border }}
-          value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
-        <input placeholder="Password" type="password"
-          style={{ ...styles.input, background: colors.input, color: colors.text, borderColor: colors.border }}
-          value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} />
+        <input placeholder="Email" type="email" style={field}
+          value={form.email} onChange={e => set('email', e.target.value)} />
+        <input placeholder="Password" type="password" style={field}
+          value={form.password} onChange={e => set('password', e.target.value)} />
+
         {!isLogin && (
-          <select
-            style={{ ...styles.input, background: colors.input, color: colors.text, borderColor: colors.border }}
-            value={form.role} onChange={e => setForm({ ...form, role: e.target.value })}>
-            <option value="student">Student</option>
-            <option value="organizer">Organizer</option>
-          </select>
+          <>
+            <select style={field} value={form.faculty}
+              onChange={e => setForm({ ...form, faculty: e.target.value, department: '' })}>
+              <option value="">Select Faculty / School</option>
+              {FACULTIES.map(f => <option key={f.name} value={f.name}>{f.name}</option>)}
+            </select>
+            <select style={field} value={form.department} disabled={!form.faculty}
+              onChange={e => set('department', e.target.value)}>
+              <option value="">Select Department</option>
+              {departments.map(d => <option key={d} value={d}>{d}</option>)}
+            </select>
+            <select style={field} value={form.level} onChange={e => set('level', e.target.value)}>
+              <option value="">Select Level</option>
+              {LEVELS.map(l => <option key={l} value={l}>Level {l}</option>)}
+            </select>
+            <input placeholder="Index Number" style={field}
+              value={form.index_number} onChange={e => set('index_number', e.target.value)} />
+            <input placeholder="Phone Number (optional)" style={field}
+              value={form.phone} onChange={e => set('phone', e.target.value)} />
+            <select style={field} value={form.role} onChange={e => set('role', e.target.value)}>
+              <option value="student">Student</option>
+              <option value="organizer">Organizer (needs admin approval)</option>
+            </select>
+
+            {form.role === 'organizer' && (
+              <>
+                <select style={field} value={form.body_type}
+                  onChange={e => handleBodyType(e.target.value)}>
+                  <option value="">Which body do you represent?</option>
+                  <option value="src">SRC</option>
+                  <option value="faculty">My Faculty Association</option>
+                  <option value="department">My Department Association</option>
+                  <option value="union">A Union / Group</option>
+                </select>
+                {form.body_type === 'union' && (
+                  <select style={field} value={form.body_value}
+                    onChange={e => set('body_value', e.target.value)}>
+                    <option value="">Select Union</option>
+                    {unions.map(u => <option key={u.id} value={u.name}>{u.name}</option>)}
+                  </select>
+                )}
+                <textarea placeholder="Short note: your position and how the admin can confirm it"
+                  style={{ ...field, height: '80px', resize: 'vertical' }}
+                  value={form.note} onChange={e => set('note', e.target.value)} />
+              </>
+            )}
+          </>
         )}
+
         <button style={styles.btn} onClick={handleSubmit}>
           {isLogin ? '🔑 Login' : '✅ Register'}
         </button>
@@ -78,7 +149,7 @@ export default function Login() {
         )}
         <p style={{ ...styles.toggle, color: '#4CAF50' }}
           onClick={() => setIsLogin(!isLogin)}>
-          {isLogin ? "Don't have an account? Register" : "Already have an account? Login"}
+          {isLogin ? "Don't have an account? Register" : 'Already have an account? Login'}
         </p>
       </div>
     </div>
@@ -86,46 +157,10 @@ export default function Login() {
 }
 
 const styles = {
-  card: {
-    padding: '2rem',
-    borderRadius: '15px',
-    boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
-    width: '100%',
-    maxWidth: '400px'
-  },
+  card: { padding: '2rem', borderRadius: '15px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)', width: '100%', maxWidth: '420px' },
   logoSection: { textAlign: 'center', marginBottom: '1.5rem' },
-  logo: {
-    width: '80px',
-    height: '80px',
-    borderRadius: '50%',
-    border: '3px solid #4CAF50',
-    objectFit: 'cover'
-  },
-  input: {
-    width: '100%',
-    padding: '0.9rem',
-    margin: '0.4rem 0',
-    borderRadius: '8px',
-    border: '1px solid',
-    fontSize: '1rem',
-    boxSizing: 'border-box'
-  },
-  btn: {
-    width: '100%',
-    padding: '0.9rem',
-    background: '#2E7D32',
-    color: '#fff',
-    border: 'none',
-    borderRadius: '8px',
-    fontSize: '1rem',
-    cursor: 'pointer',
-    marginTop: '0.5rem',
-    fontWeight: 'bold'
-  },
-  toggle: {
-    textAlign: 'center',
-    cursor: 'pointer',
-    marginTop: '1rem',
-    fontSize: '0.9rem'
-  }
+  logo: { width: '80px', height: '80px', borderRadius: '50%', border: '3px solid #4CAF50', objectFit: 'cover' },
+  input: { width: '100%', padding: '0.9rem', margin: '0.4rem 0', borderRadius: '8px', border: '1px solid', fontSize: '1rem', boxSizing: 'border-box' },
+  btn: { width: '100%', padding: '0.9rem', background: '#2E7D32', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '1rem', cursor: 'pointer', marginTop: '0.5rem', fontWeight: 'bold' },
+  toggle: { textAlign: 'center', cursor: 'pointer', marginTop: '1rem', fontSize: '0.9rem' }
 };

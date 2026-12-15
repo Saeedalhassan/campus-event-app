@@ -18,6 +18,8 @@ import Leaderboard from './pages/Leaderboard';
 import About from './pages/About';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import VerificationBanner from './components/VerificationBanner';
+import CompleteProfile from './pages/CompleteProfile';
 
 function App() {
   return (
@@ -25,6 +27,7 @@ function App() {
       <ThemeProvider>
         <BrowserRouter>
           <Navbar />
+          <VerificationBanner />
           <ToastContainer />
           <Routes>
             <Route path="/" element={<Home />} />
@@ -41,6 +44,7 @@ function App() {
             <Route path="/analytics/:id" element={<EventAnalytics />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
             <Route path="/about" element={<About />} />
+            <Route path="/complete-profile" element={<CompleteProfile />} />
           </Routes>
         </BrowserRouter>
       </ThemeProvider>
