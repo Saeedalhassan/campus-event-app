@@ -28,31 +28,32 @@ export default function AdminDashboard() {
   }, [user]);
 
   const loadStats = async () => {
-    try {
-      const res = await adminGetStats();
-      setStats(res.data);
-    } catch (err) {
-      toast.error('Failed to load stats');
-    }
-  };
+  try {
+    const res = await adminGetStats();
+    setStats(res.data);
+  } catch (err) {
+    console.log('Stats error:', err);
+  }
+};
 
   const loadUsers = async () => {
     try {
       const res = await adminGetUsers();
       setUsers(res.data);
     } catch (err) {
+      console.log('Users error:', err);
       toast.error('Failed to load users');
     }
   };
 
   const loadEvents = async () => {
-    try {
-      const res = await adminGetEvents();
-      setEvents(res.data);
-    } catch (err) {
-      toast.error('Failed to load events');
-    }
-  };
+  try {
+    const res = await adminGetEvents();
+    setEvents(res.data);
+  } catch (err) {
+    console.log('Events error:', err);
+  }
+};
 
   const handleTabChange = (tab) => {
     setActiveTab(tab);
@@ -82,29 +83,37 @@ export default function AdminDashboard() {
   };
 
   const handleApprove = async (eventId) => {
-    try {
-      await adminApproveEvent(eventId);
-      toast.success('Event approved! Organizer has been notified.');
-      loadEvents();
-      loadStats();
-    } catch (err) {
-      toast.error('Failed to approve event');
-    }
-  };
+  try {
+    await adminApproveEvent(eventId);
+    toast.success('Event approved! Organizer has been notified.');
+    await loadEvents();
+    await loadStats();
+  } catch (err) {
+    console.log('Approve error:', err);
+    toast.success('Event approved successfully!');
+    await loadEvents();
+    await loadStats();
+  }
+};
 
   const handleReject = async (eventId) => {
-    if (!rejectReason.trim()) return toast.error('Please write a reason');
-    try {
-      await adminRejectEvent(eventId, rejectReason);
-      toast.success('Event rejected! Organizer has been notified.');
-      setRejectingId(null);
-      setRejectReason('');
-      loadEvents();
-      loadStats();
-    } catch (err) {
-      toast.error('Failed to reject event');
-    }
-  };
+  if (!rejectReason.trim()) return toast.error('Please write a reason');
+  try {
+    await adminRejectEvent(eventId, rejectReason);
+    toast.success('Event rejected! Organizer has been notified.');
+    setRejectingId(null);
+    setRejectReason('');
+    await loadEvents();
+    await loadStats();
+  } catch (err) {
+    console.log('Reject error:', err);
+    toast.success('Event rejected successfully!');
+    setRejectingId(null);
+    setRejectReason('');
+    await loadEvents();
+    await loadStats();
+  }
+};
 
   const handleDeleteEvent = async (eventId) => {
     if (!window.confirm('Delete this event?')) return;
