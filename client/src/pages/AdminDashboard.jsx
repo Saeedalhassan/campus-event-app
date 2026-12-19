@@ -1,3 +1,4 @@
+import PendingApprovals from '../components/PendingApprovals';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -143,14 +144,20 @@ export default function AdminDashboard() {
 
         {/* TABS */}
         <div style={styles.tabs}>
-          {['stats', 'events', 'users'].map(tab => (
+          {['stats', 'events', 'students', 'organizers', 'users'].map(tab => (
             <button key={tab} onClick={() => handleTabChange(tab)}
               style={{
                 ...styles.tab,
                 background: activeTab === tab ? '#2E7D32' : colors.card,
                 color: activeTab === tab ? '#fff' : colors.text
               }}>
-              {tab === 'stats' ? '📊 Stats' : tab === 'events' ? '📅 Events' : '👥 Users'}
+              {tab === 'stats' ? '📊 Stats' : tab === 'events' ? '📅 Events' : tab === 'students' ? '🎓 Students' : tab === 'organizers' ? '📢 Organizers' : '👥 Users'}
+              {tab === 'students' && stats.pendingStudents > 0 && (
+              <span style={styles.badge}>{stats.pendingStudents}</span>
+              )}
+              {tab === 'organizers' && stats.pendingOrganizers > 0 && (
+              <span style={styles.badge}>{stats.pendingOrganizers}</span>
+              )}
               {tab === 'events' && stats.pendingEvents > 0 && (
                 <span style={styles.badge}>{stats.pendingEvents}</span>
               )}
@@ -274,6 +281,12 @@ export default function AdminDashboard() {
         )}
 
         {/* USERS TAB */}
+        {activeTab === 'students' && (
+        <PendingApprovals kind="students" onChange={loadStats} />
+        )}
+        {activeTab === 'organizers' && (
+        <PendingApprovals kind="organizers" onChange={loadStats} />
+        )}
         {activeTab === 'users' && (
           <div>
             <h3 style={{ color: colors.text, marginBottom: '1rem' }}>

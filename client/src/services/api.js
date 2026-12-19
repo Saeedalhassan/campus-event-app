@@ -84,3 +84,10 @@ export const adminRejectEvent = (id, reason) => API.put(`/admin/events/${id}/rej
 export const adminDeleteEvent = (id) => API.delete(`/admin/events/${id}`);
 export const adminDeleteUser = (id) => API.delete(`/admin/users/${id}`);
 export const adminChangeRole = (id, role) => API.put(`/admin/users/${id}/role`, { role });
+
+export const adminPendingStudents = () => API.get('/admin/pending-students');
+export const adminVerifyStudent = (id) => API.put(`/admin/students/${id}/verify`);
+export const adminRejectStudent = (id, reason) => API.put(`/admin/students/${id}/reject`, { reason });
+export const adminPendingOrganizers = () => API.get('/admin/pending-organizers');
+export const adminApproveOrganizer = (id) => API.put(`/admin/organizers/${id}/approve`);
+export const adminRejectOrganizer = (id, reason) => API.put(`/admin/organizers/${id}/reject`, { reason });
