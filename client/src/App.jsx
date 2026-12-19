@@ -20,6 +20,7 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import VerificationBanner from './components/VerificationBanner';
 import CompleteProfile from './pages/CompleteProfile';
+import Unions from './pages/Unions';
 
 function App() {
   return (
@@ -45,6 +46,7 @@ function App() {
             <Route path="/leaderboard" element={<Leaderboard />} />
             <Route path="/about" element={<About />} />
             <Route path="/complete-profile" element={<CompleteProfile />} />
+            <Route path="/unions" element={<Unions />} />
           </Routes>
         </BrowserRouter>
       </ThemeProvider>

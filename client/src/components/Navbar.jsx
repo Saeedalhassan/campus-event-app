@@ -47,6 +47,7 @@ export default function Navbar() {
             <Link to="/dashboard" style={styles.link}>Dashboard</Link>
             <Link to="/calendar" style={styles.link}>📅 Calendar</Link>
             <Link to="/leaderboard" style={styles.link}>🏆 Leaderboard</Link>
+            <Link to="/unions" style={styles.link}>🤝 Unions</Link>
             {user.role !== 'student' && (
             <Link to="/create-event" style={styles.createBtn}>+ Create Event</Link>
             )}

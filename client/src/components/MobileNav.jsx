@@ -76,6 +76,10 @@ export default function MobileNav() {
                     <span style={styles.menuIcon}>📊</span>
                     <span>Dashboard</span>
                   </Link>
+                  <Link to="/unions" style={styles.menuItem} onClick={() => setMenuOpen(false)}>
+                    <span style={styles.menuIcon}>🤝</span>
+                    <span>Unions</span>
+                  </Link>
                   {user.role !== 'student' && (
                   <Link to="/create-event" style={styles.menuItem} onClick={() => setMenuOpen(false)}>
                     <span style={styles.menuIcon}>➕</span>

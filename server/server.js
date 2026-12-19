@@ -20,6 +20,7 @@ const followsRoutes = require('./routes/follows');
 const leaderboardRoutes = require('./routes/leaderboard');
 const { startReminderJob } = require('./config/reminder');
 const authExtraRoutes = require('./routes/authExtra');
+const unionsRoutes = require('./routes/unions');
 
 const app = express();
 
@@ -43,7 +44,7 @@ app.use('/api/announcements', announcementRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/follows', followsRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
-
+app.use('/api/unions', unionsRoutes);
 app.get('/', (req, res) => res.send('Campus Event API Running'));
 
 const PORT = process.env.PORT || 5000;

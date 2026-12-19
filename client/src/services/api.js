@@ -91,3 +91,10 @@ export const adminRejectStudent = (id, reason) => API.put(`/admin/students/${id}
 export const adminPendingOrganizers = () => API.get('/admin/pending-organizers');
 export const adminApproveOrganizer = (id) => API.put(`/admin/organizers/${id}/approve`);
 export const adminRejectOrganizer = (id, reason) => API.put(`/admin/organizers/${id}/reject`, { reason });
+
+export const getUnions = () => API.get('/unions');
+export const joinUnion = (id) => API.post(`/unions/${id}/join`);
+export const leaveUnion = (id) => API.delete(`/unions/${id}/leave`);
+export const createUnion = (data) => API.post('/unions', data);
+export const updateUnion = (id, data) => API.put(`/unions/${id}`, data);
+export const deleteUnion = (id) => API.delete(`/unions/${id}`);
