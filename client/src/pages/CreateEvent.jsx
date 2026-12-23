@@ -186,6 +186,10 @@ export default function CreateEvent() {
                 </>
               )}
             </>
+                    ) : (scope.options || []).length === 0 ? (
+            <p style={{ color: '#e74c3c', fontSize: '0.9rem' }}>
+              Your organizer account has no approved body yet. Please contact the admin.
+            </p>
           ) : (
             <select style={field}
               value={`${audience.type}|${audience.value}`}
