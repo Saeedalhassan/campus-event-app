@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
 const auth = require('../middleware/auth');
+const { getAllowedScope } = require('../config/audience');
 
 // GET ALL EVENTS - only approved events for public
 router.get('/', async (req, res) => {
@@ -38,6 +39,16 @@ router.get('/', async (req, res) => {
   try {
     const result = await pool.query(query, params);
     res.json(result.rows);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// WHAT CAN I TARGET?
+router.get('/allowed-audiences', auth, async (req, res) => {
+  try {
+    const scope = await getAllowedScope(req.user.id, req.user.role);
+    res.json(scope);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -86,20 +97,45 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// CREATE EVENT - organizer and admin only
+// CREATE EVENT - approved organizers and admin only
 router.post('/', auth, async (req, res) => {
   if (req.user.role === 'student') {
-    return res.status(403).json({ message: 'Only organizers can create events' });
+    return res.status(403).json({ message: 'Only approved organizers can create events' });
   }
-  const { title, description, location, start_time, end_time, category, image_url } = req.body;
+  const { title, description, location, start_time, end_time, category, image_url,
+    audience_type, audience_value } = req.body;
   try {
+    let type = audience_type || 'campus';
+    let value = audience_value || null;
+
+    const scope = await getAllowedScope(req.user.id, req.user.role);
+    if (!scope.all) {
+      const allowed = (scope.options || []).some(o => o.type === type && o.value === value);
+      if (!allowed) {
+        return res.status(403).json({ message: 'You cannot target this audience' });
+      }
+    }
+
     const result = await pool.query(
-      `INSERT INTO events 
-       (title, description, location, start_time, end_time, category, image_url, organizer_id, status) 
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,
+      `INSERT INTO events
+       (title, description, location, start_time, end_time, category, image_url,
+        organizer_id, status, audience_type, audience_value)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *`,
       [title, description, location, start_time, end_time, category, image_url, req.user.id,
-        req.user.role === 'admin' ? 'approved' : 'pending']
+        req.user.role === 'admin' ? 'approved' : 'pending', type, value]
     );
+
+    if (req.user.role === 'admin') {
+      const { getAudienceUserIds } = require('../config/audience');
+      const { createNotification } = require('../config/notifier');
+      const ids = await getAudienceUserIds(type, value);
+      for (const uid of ids) {
+        if (uid !== req.user.id) {
+          await createNotification(uid, `📅 New event: "${title}"`, `/events/${result.rows[0].id}`);
+        }
+      }
+    }
+
     res.status(201).json(result.rows[0]);
   } catch (err) {
     res.status(400).json({ message: err.message });

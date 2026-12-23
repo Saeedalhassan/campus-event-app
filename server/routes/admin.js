@@ -1,3 +1,4 @@
+const { getAudienceUserIds } = require('../config/audience');
 const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
@@ -190,26 +191,41 @@ router.get('/pending-organizers', auth, adminOnly, async (req, res) => {
 });
 
 // APPROVE ORGANIZER
-router.put('/organizers/:requestId/approve', auth, adminOnly, async (req, res) => {
+router.put('/events/:id/approve', auth, adminOnly, async (req, res) => {
   try {
-    const reqResult = await pool.query(
-      "UPDATE organizer_requests SET status='approved', reason=NULL WHERE id=$1 RETURNING *",
-      [req.params.requestId]
+    const result = await pool.query(
+      `UPDATE events SET status='approved', rejection_reason=NULL
+       WHERE id=$1 RETURNING *`,
+      [req.params.id]
     );
-    const request = reqResult.rows[0];
-    if (!request) return res.status(404).json({ message: 'Request not found' });
+    if (!result.rows[0]) {
+      return res.status(404).json({ message: 'Event not found' });
+    }
+    const event = result.rows[0];
 
-    await pool.query(
-      "UPDATE users SET role='organizer', organizer_status='approved' WHERE id=$1",
-      [request.user_id]
-    );
-    await createNotification(
-      request.user_id,
-      `✅ You are now an approved organizer for ${request.body_value}. You can create events.`,
-      '/dashboard'
-    );
-    res.json({ message: 'Organizer approved' });
+    if (event.organizer_id) {
+      await createNotification(
+        event.organizer_id,
+        `✅ Your event "${event.title}" has been approved and is now live!`,
+        `/events/${event.id}`
+      );
+    }
+
+    // ALERT ONLY THE TARGETED AUDIENCE
+    const ids = await getAudienceUserIds(event.audience_type, event.audience_value);
+    for (const uid of ids) {
+      if (uid !== event.organizer_id) {
+        await createNotification(
+          uid,
+          `📅 New event: "${event.title}"`,
+          `/events/${event.id}`
+        );
+      }
+    }
+
+    res.json({ message: 'Event approved successfully' });
   } catch (err) {
+    console.error('Approve error:', err);
     res.status(500).json({ message: err.message });
   }
 });
