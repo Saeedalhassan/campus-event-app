@@ -256,4 +256,55 @@ router.put('/organizers/:requestId/reject', auth, adminOnly, async (req, res) =>
   }
 });
 
+// APPROVE ORGANIZER
+router.put('/organizers/:requestId/approve', auth, adminOnly, async (req, res) => {
+  try {
+    const reqResult = await pool.query(
+      "UPDATE organizer_requests SET status='approved', reason=NULL WHERE id=$1 RETURNING *",
+      [req.params.requestId]
+    );
+    const request = reqResult.rows[0];
+    if (!request) return res.status(404).json({ message: 'Request not found' });
+
+    await pool.query(
+      "UPDATE users SET role='organizer', organizer_status='approved' WHERE id=$1",
+      [request.user_id]
+    );
+    await createNotification(
+      request.user_id,
+      `✅ You are now an approved organizer for ${request.body_value}. You can create events.`,
+      '/dashboard'
+    );
+    res.json({ message: 'Organizer approved' });
+  } catch (err) {
+    console.error('Approve organizer error:', err);
+    res.status(500).json({ message: err.message });
+  }
+});
+
+// REJECT EVENT
+router.put('/events/:id/reject', auth, adminOnly, async (req, res) => {
+  const { reason } = req.body;
+  try {
+    const result = await pool.query(
+      "UPDATE events SET status='rejected', rejection_reason=$1 WHERE id=$2 RETURNING *",
+      [reason, req.params.id]
+    );
+    const event = result.rows[0];
+    if (!event) return res.status(404).json({ message: 'Event not found' });
+
+    if (event.organizer_id) {
+      await createNotification(
+        event.organizer_id,
+        `❌ Your event "${event.title}" was rejected. Reason: ${reason}`,
+        '/dashboard'
+      );
+    }
+    res.json({ message: 'Event rejected' });
+  } catch (err) {
+    console.error('Reject event error:', err);
+    res.status(500).json({ message: err.message });
+  }
+});
+
 module.exports = router;

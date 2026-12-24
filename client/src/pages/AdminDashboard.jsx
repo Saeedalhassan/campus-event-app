@@ -90,10 +90,7 @@ export default function AdminDashboard() {
     await loadEvents();
     await loadStats();
   } catch (err) {
-    console.log('Approve error:', err);
-    toast.success('Event approved successfully!');
-    await loadEvents();
-    await loadStats();
+  toast.error('Failed to approve event');
   }
 };
 
@@ -107,12 +104,7 @@ export default function AdminDashboard() {
     await loadEvents();
     await loadStats();
   } catch (err) {
-    console.log('Reject error:', err);
-    toast.success('Event rejected successfully!');
-    setRejectingId(null);
-    setRejectReason('');
-    await loadEvents();
-    await loadStats();
+  toast.error('Failed to reject event');
   }
 };
 
