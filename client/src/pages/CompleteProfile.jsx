@@ -15,7 +15,7 @@ export default function CompleteProfile() {
   useEffect(() => {
     if (user === undefined) return;
     if (user === null) navigate('/login');
-    else if (user.profile_complete) navigate('/');
+    else if (user.profile_complete && user.verification_status !== 'rejected') navigate('/');
     // eslint-disable-next-line
   }, [user]);
 

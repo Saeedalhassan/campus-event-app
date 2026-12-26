@@ -115,7 +115,10 @@ router.put('/complete-profile', auth, async (req, res) => {
     }
     const result = await pool.query(
       `UPDATE users SET faculty=$1, department=$2, level=$3, index_number=$4, phone=$5,
-       profile_complete=TRUE WHERE id=$6 RETURNING ${USER_FIELDS}`,
+       profile_complete=TRUE,
+       verification_status = CASE WHEN verification_status='rejected' THEN 'pending' ELSE verification_status END,
+       verification_reason = CASE WHEN verification_status='rejected' THEN NULL ELSE verification_reason END
+       WHERE id=$6 RETURNING ${USER_FIELDS}`,
       [faculty, department, lvl, index_number.trim(), phone || null, req.user.id]
     );
     res.json(result.rows[0]);
