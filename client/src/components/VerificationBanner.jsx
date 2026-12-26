@@ -1,9 +1,29 @@
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function VerificationBanner() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [navHeight, setNavHeight] = useState(0);
+
+  // Measure the nav bar so the message sits right below it
+  useEffect(() => {
+    const measure = () => {
+      const nav = document.querySelector('nav');
+      if (nav) setNavHeight(nav.offsetHeight);
+    };
+    const later = () => setTimeout(measure, 100);
+    measure();
+    const timer = later();
+    window.addEventListener('resize', later);
+    window.addEventListener('scroll', measure);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', later);
+      window.removeEventListener('scroll', measure);
+    };
+  }, [user]);
 
   if (!user || user.role === 'admin') return null;
 
@@ -29,7 +49,7 @@ export default function VerificationBanner() {
   if (!message) return null;
 
   return (
-    <div style={{ background: color, color: '#fff', padding: '0.7rem 1rem', textAlign: 'center', fontSize: '0.9rem' }}>
+    <div style={{ position: 'sticky', top: navHeight, zIndex: 999, background: color, color: '#fff', padding: '0.7rem 1rem', textAlign: 'center', fontSize: '0.9rem' }}>
       {message}
       {action && (
         <button onClick={() => navigate(action.to)}
