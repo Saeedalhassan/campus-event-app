@@ -51,7 +51,7 @@ export default function Navbar() {
             {user.role !== 'student' && (
             <Link to="/create-event" style={styles.createBtn}>+ Create Event</Link>
             )}
-            <Link to={`/profile/${user.id}`} style={styles.link}>👤 {user.name}</Link>
+            <Link to={`/profile/${user.id}`} style={styles.link}>👤 {user.name.split(' ')[0]}</Link>
             {user.role === 'admin' && (
               <Link to="/admin" style={{ ...styles.link, color: '#4CAF50', fontWeight: 'bold' }}>🛡️ Admin</Link>
             )}
@@ -88,3 +88,10 @@ const styles = {
   logoutBtn: { background: 'transparent', color: '#ff6b6b', border: '1px solid #ff6b6b', padding: '0.4rem 0.8rem', borderRadius: '20px', cursor: 'pointer', fontSize: '0.85rem' },
   themeBtn: { background: 'transparent', color: '#fff', border: '1px solid rgba(255,255,255,0.3)', padding: '0.4rem 0.6rem', borderRadius: '8px', cursor: 'pointer' }
 };
+// Compact one-line nav bar
+Object.assign(styles.nav, { padding: '0.6rem 1rem', gap: '0.5rem' });
+Object.assign(styles.brandText, { fontSize: '1.1rem', whiteSpace: 'nowrap' });
+Object.assign(styles.links, { gap: '0.65rem', flex: 1, justifyContent: 'flex-end' });
+Object.assign(styles.link, { fontSize: '0.85rem', whiteSpace: 'nowrap' });
+Object.assign(styles.createBtn, { fontSize: '0.8rem', padding: '0.45rem 0.8rem', whiteSpace: 'nowrap' });
+Object.assign(styles.logoutBtn, { fontSize: '0.8rem', padding: '0.35rem 0.7rem' });
