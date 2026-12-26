@@ -21,6 +21,7 @@ const leaderboardRoutes = require('./routes/leaderboard');
 const { startReminderJob } = require('./config/reminder');
 const authExtraRoutes = require('./routes/authExtra');
 const unionsRoutes = require('./routes/unions');
+const requireVerified = require('./middleware/verified');
 
 const app = express();
 
@@ -28,18 +29,18 @@ app.use(cors());
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+app.use('/api/rsvps', requireVerified, rsvpRoutes);
+app.use('/api/comments', requireVerified, commentRoutes);
+app.use('/api/ratings', requireVerified, ratingsRoutes);
 app.use('/api/auth', authExtraRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
-app.use('/api/rsvps', rsvpRoutes);
 app.use('/api/upload', uploadRoutes);
-app.use('/api/comments', commentRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/gallery', galleryRoutes);
-app.use('/api/likes', likesRoutes);
-app.use('/api/ratings', ratingsRoutes);
+app.use('/api/likes', requireVerified, likesRoutes);
 app.use('/api/announcements', announcementRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/follows', followsRoutes);

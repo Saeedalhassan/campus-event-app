@@ -1,3 +1,4 @@
+import { toast } from 'react-toastify';
 import axios from 'axios';
 
 const API = axios.create({ baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000/api' });
@@ -100,3 +101,13 @@ export const leaveUnion = (id) => API.delete(`/unions/${id}/leave`);
 export const createUnion = (data) => API.post('/unions', data);
 export const updateUnion = (id, data) => API.put(`/unions/${id}`, data);
 export const deleteUnion = (id) => API.delete(`/unions/${id}`);
+
+API.interceptors.response.use(
+  res => res,
+  err => {
+    if (err.response?.data?.code === 'NOT_VERIFIED') {
+      toast.info(err.response.data.message, { toastId: 'not-verified' });
+    }
+    return Promise.reject(err);
+  }
+);
