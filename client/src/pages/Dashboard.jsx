@@ -4,6 +4,7 @@ import { getMyEvents, getSavedEvents, deleteEvent } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { toast } from 'react-toastify';
+import { askConfirm } from '../components/ConfirmBox';
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -24,12 +25,17 @@ export default function Dashboard() {
     // eslint-disable-next-line
   }, [user]);
 
-  const handleDelete = async (id) => {
-    if (!window.confirm('Delete this event?')) return;
-    await deleteEvent(id);
-    setMyEvents(myEvents.filter(e => e.id !== id));
-    toast.success('Event deleted!');
-  };
+  const handleDelete = (id) => askConfirm({
+  title: 'Delete event', message: `Delete "${myEvents.find(e => e.id === id)?.title}"?`,
+  confirmText: 'Delete', busyText: 'Deleting…', danger: true,
+  onConfirm: async () => {
+    try {
+      await deleteEvent(id);
+      setMyEvents(myEvents.filter(e => e.id !== id));
+      toast.success('Event deleted!');
+    } catch (err) { toast.error('Failed to delete event'); }
+  }
+});
 
   const getStatusBadge = (status) => {
     if (status === 'approved') return { label: '✅ Approved', color: '#2E7D32' };

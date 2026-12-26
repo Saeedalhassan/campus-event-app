@@ -4,6 +4,7 @@ import { toast } from 'react-toastify';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { getUnions, joinUnion, leaveUnion, createUnion, updateUnion, deleteUnion } from '../services/api';
+import { askConfirm } from '../components/ConfirmBox';
 
 export default function Unions() {
   const { user } = useAuth();
@@ -55,16 +56,17 @@ export default function Unions() {
     }
   };
 
-  const remove = async (u) => {
-    if (!window.confirm(`Delete ${u.name}?`)) return;
+  const remove = (u) => askConfirm({
+  title: 'Delete union', message: `Delete ${u.name}?`,
+  confirmText: 'Delete', busyText: 'Deleting…', danger: true,
+  onConfirm: async () => {
     try {
       await deleteUnion(u.id);
       toast.success('Union deleted');
-      load();
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to delete');
-    }
-  };
+      await load();
+    } catch (err) { toast.error('Failed to delete'); }
+  }
+});
 
   const field = { width: '100%', padding: '0.8rem', margin: '0.3rem 0', borderRadius: '8px', border: '1px solid', borderColor: colors.border, background: colors.input, color: colors.text, boxSizing: 'border-box', fontSize: '1rem' };
 

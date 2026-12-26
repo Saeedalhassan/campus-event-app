@@ -1,3 +1,4 @@
+import { askConfirm } from './ConfirmBox';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { useTheme } from '../context/ThemeContext';
@@ -29,32 +30,33 @@ export default function PendingApprovals({ kind, onChange }) {
 
   const idOf = (item) => (isStudents ? item.id : item.request_id);
 
-  const approve = async (item) => {
+ const approve = (item) => askConfirm({
+  title: 'Approve', message: `Do you want to approve ${item.name}?`,
+  confirmText: 'Approve', busyText: 'Approving…',
+  onConfirm: async () => {
     try {
       if (isStudents) await adminVerifyStudent(item.id);
       else await adminApproveOrganizer(item.request_id);
       toast.success(isStudents ? 'Student verified!' : 'Organizer approved!');
       await load();
       if (onChange) onChange();
-    } catch (err) {
-      toast.error('Action failed');
-    }
-  };
+    } catch (err) { toast.error('Action failed'); }
+  }
+});
 
-  const reject = async (item) => {
-    if (!reason.trim()) return toast.error('Please write a reason');
+const reject = (item) => askConfirm({
+  title: 'Reject request', message: `Reject ${item.name}'s request?`,
+  confirmText: 'Reject', busyText: 'Rejecting…', danger: true, needsReason: true,
+  onConfirm: async (text) => {
     try {
-      if (isStudents) await adminRejectStudent(item.id, reason);
-      else await adminRejectOrganizer(item.request_id, reason);
+      if (isStudents) await adminRejectStudent(item.id, text);
+      else await adminRejectOrganizer(item.request_id, text);
       toast.success('Rejected and the person has been notified');
-      setRejectingId(null);
-      setReason('');
       await load();
       if (onChange) onChange();
-    } catch (err) {
-      toast.error('Action failed');
-    }
-  };
+    } catch (err) { toast.error('Action failed'); }
+  }
+});
 
   return (
     <div>
@@ -98,7 +100,7 @@ export default function PendingApprovals({ kind, onChange }) {
               style={{ padding: '0.5rem 1rem', background: '#2E7D32', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>
               ✅ {isStudents ? 'Verify' : 'Approve'}
             </button>
-            <button onClick={() => setRejectingId(rejectingId === idOf(item) ? null : idOf(item))}
+            <button onClick={() => reject(item)}
               style={{ padding: '0.5rem 1rem', background: '#e74c3c', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>
               ❌ Reject
             </button>

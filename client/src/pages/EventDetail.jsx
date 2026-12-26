@@ -8,6 +8,7 @@ import ImageGallery from '../components/ImageGallery';
 import Announcements from '../components/Announcements';
 import ExportAttendees from '../components/ExportAttendees';
 import EventRating from '../components/EventRating';
+import { askConfirm } from '../components/ConfirmBox';
 
 export default function EventDetail() {
   const { id } = useParams();
@@ -215,7 +216,7 @@ function CommentItem({ comment, replies, user, colors, onDelete, onReply }) {
             </button>
           )}
           {user && user.id === comment.user_id && (
-            <button style={styles.deleteComment} onClick={() => onDelete(comment.id)}>
+            <button style={styles.deleteComment} onClick={() => askConfirm({ title: 'Delete comment', message: 'Delete this comment?', confirmText: 'Delete', busyText: 'Deleting…', danger: true, onConfirm: () => onDelete(comment.id) })}>
               🗑 Delete
             </button>
           )}
@@ -249,7 +250,7 @@ function CommentItem({ comment, replies, user, colors, onDelete, onReply }) {
               </div>
               <p style={{ color: colors.subtext, margin: '0.3rem 0' }}>{reply.content}</p>
               {user && user.id === reply.user_id && (
-                <button style={styles.deleteComment} onClick={() => onDelete(reply.id)}>
+                <button style={styles.deleteComment} onClick={() => askConfirm({ title: 'Delete comment', message: 'Delete this comment?', confirmText: 'Delete', busyText: 'Deleting…', danger: true, onConfirm: () => onDelete(reply.id) })}>
                   🗑 Delete
                 </button>
               )}

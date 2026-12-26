@@ -21,6 +21,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import VerificationBanner from './components/VerificationBanner';
 import CompleteProfile from './pages/CompleteProfile';
 import Unions from './pages/Unions';
+import ConfirmBox from './components/ConfirmBox';
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
           <Navbar />
           <VerificationBanner />
           <ToastContainer />
+          <ConfirmBox />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />

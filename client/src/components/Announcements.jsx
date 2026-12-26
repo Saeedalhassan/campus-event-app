@@ -3,6 +3,7 @@ import { getAnnouncements, addAnnouncement, deleteAnnouncement } from '../servic
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { toast } from 'react-toastify';
+import { askConfirm } from './ConfirmBox';
 
 export default function Announcements({ eventId, organizerId }) {
   const { user } = useAuth();
@@ -28,12 +29,17 @@ export default function Announcements({ eventId, organizerId }) {
     }
   };
 
-  const handleDelete = async (id) => {
-    if (!window.confirm('Delete this announcement?')) return;
-    await deleteAnnouncement(id);
-    setAnnouncements(announcements.filter(a => a.id !== id));
-    toast.success('Announcement deleted');
-  };
+  const handleDelete = (id) => askConfirm({
+  title: 'Delete announcement', message: 'Delete this announcement?',
+  confirmText: 'Delete', busyText: 'Deleting…', danger: true,
+  onConfirm: async () => {
+    try {
+      await deleteAnnouncement(id);
+      setAnnouncements(announcements.filter(a => a.id !== id));
+      toast.success('Announcement deleted');
+    } catch (err) { toast.error('Failed to delete'); }
+  }
+});
 
   const isOrganizer = user && user.id === organizerId;
 

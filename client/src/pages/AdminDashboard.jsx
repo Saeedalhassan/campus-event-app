@@ -1,3 +1,4 @@
+import { askConfirm } from '../components/ConfirmBox';
 import PendingApprovals from '../components/PendingApprovals';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -72,52 +73,55 @@ export default function AdminDashboard() {
     }
   };
 
-  const handleDeleteUser = async (id) => {
-    if (!window.confirm('Delete this user?')) return;
+  const handleDeleteUser = (id) => askConfirm({
+  title: 'Delete user', message: `Delete ${users.find(u => u.id === id)?.name}? This cannot be undone.`,
+  confirmText: 'Delete', busyText: 'Deleting…', danger: true,
+  onConfirm: async () => {
     try {
       await adminDeleteUser(id);
       setUsers(users.filter(u => u.id !== id));
       toast.success('User deleted!');
-    } catch (err) {
-      toast.error('Failed to delete user');
-    }
-  };
-
-  const handleApprove = async (eventId) => {
-  try {
-    await adminApproveEvent(eventId);
-    toast.success('Event approved! Organizer has been notified.');
-    await loadEvents();
-    await loadStats();
-  } catch (err) {
-  toast.error('Failed to approve event');
+    } catch (err) { toast.error('Failed to delete user'); }
   }
-};
+});
 
-  const handleReject = async (eventId) => {
-  if (!rejectReason.trim()) return toast.error('Please write a reason');
-  try {
-    await adminRejectEvent(eventId, rejectReason);
-    toast.success('Event rejected! Organizer has been notified.');
-    setRejectingId(null);
-    setRejectReason('');
-    await loadEvents();
-    await loadStats();
-  } catch (err) {
-  toast.error('Failed to reject event');
-  }
-};
-
-  const handleDeleteEvent = async (eventId) => {
-    if (!window.confirm('Delete this event?')) return;
+const handleApprove = (id) => askConfirm({
+  title: 'Approve event', message: `Do you want to approve "${events.find(e => e.id === id)?.title}"?`,
+  confirmText: 'Approve', busyText: 'Approving…',
+  onConfirm: async () => {
     try {
-      await adminDeleteEvent(eventId);
-      setEvents(events.filter(ev => ev.id !== eventId));
+      await adminApproveEvent(id);
+      toast.success('Event approved!');
+      await loadEvents();
+      await loadStats();
+    } catch (err) { toast.error('Failed to approve event'); }
+  }
+});
+
+const handleReject = (id) => askConfirm({
+  title: 'Reject event', message: `Reject "${events.find(e => e.id === id)?.title}"?`,
+  confirmText: 'Reject', busyText: 'Rejecting…', danger: true, needsReason: true,
+  onConfirm: async (text) => {
+    try {
+      await adminRejectEvent(id, text);
+      toast.success('Event rejected!');
+      await loadEvents();
+      await loadStats();
+    } catch (err) { toast.error('Failed to reject event'); }
+  }
+});
+
+const handleDeleteEvent = (id) => askConfirm({
+  title: 'Delete event', message: `Delete "${events.find(e => e.id === id)?.title}"? This cannot be undone.`,
+  confirmText: 'Delete', busyText: 'Deleting…', danger: true,
+  onConfirm: async () => {
+    try {
+      await adminDeleteEvent(id);
+      setEvents(events.filter(e => e.id !== id));
       toast.success('Event deleted!');
-    } catch (err) {
-      toast.error('Failed to delete event');
-    }
-  };
+    } catch (err) { toast.error('Failed to delete event'); }
+  }
+});
 
   const getStatusBadge = (status) => {
     if (status === 'approved') return { label: '✅ Approved', color: '#2E7D32' };
@@ -224,7 +228,7 @@ export default function AdminDashboard() {
                           ✅ Approve
                         </button>
                         <button style={styles.rejectBtn}
-                          onClick={() => setRejectingId(rejectingId === ev.id ? null : ev.id)}>
+                          onClick={() => handleReject(ev.id)}>
                           ❌ Reject
                         </button>
                       </>
