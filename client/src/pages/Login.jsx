@@ -17,6 +17,7 @@ export default function Login() {
   const [isLogin, setIsLogin] = useState(true);
   const [form, setForm] = useState(EMPTY);
   const [unions, setUnions] = useState([]);
+  const [loading, setLoading] = useState(false);
   const { login, refreshUser } = useAuth();
   const { colors } = useTheme();
   const navigate = useNavigate();
@@ -38,6 +39,8 @@ export default function Login() {
   };
 
   const handleSubmit = async () => {
+    if (loading) return;
+    setLoading(true);
     try {
       const payload = { ...form };
       if (payload.role === 'organizer') {
@@ -49,7 +52,7 @@ export default function Login() {
       await refreshUser();
       toast.success(isLogin ? 'Welcome back!' : 'Account created! Verification is pending.');
       navigate('/');
-    } catch (err) {
+    } catch (err) { setLoading(false);
       toast.error(err.response?.data?.message || 'Something went wrong');
     }
   };
@@ -138,8 +141,13 @@ export default function Login() {
           </>
         )}
 
-        <button style={styles.btn} onClick={handleSubmit}>
-          {isLogin ? '🔑 Login' : '✅ Register'}
+        <button style={{ ...styles.btn, opacity: loading ? 0.7 : 1 }}
+          onClick={handleSubmit} disabled={loading}>
+          {loading ? (
+            <><span className="spinner" />{isLogin ? 'Logging in…' : 'Creating account…'}</>
+          ) : (
+            isLogin ? '🔑 Login' : '✅ Register'
+          )}
         </button>
         {isLogin && (
           <p style={{ ...styles.toggle, color: colors.subtext, fontSize: '0.85rem' }}

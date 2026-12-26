@@ -60,27 +60,26 @@ export default function CreateEvent() {
       return toast.error('Please select who this event is for');
     }
     try {
+      setUploading(true);
       let image_url = form.image_url;
       if (imageFile) {
-        setUploading(true);
         const formData = new FormData();
         formData.append('image', imageFile);
         const res = await uploadImage(formData);
         image_url = res.data.url;
-        setUploading(false);
-      }
-      const res = await createEvent({
-        ...form,
-        image_url,
-        audience_type: audience.type,
-        audience_value: audience.value
-      });
-      toast.success(
-        user?.role === 'admin'
-          ? 'Event created!'
-          : 'Event submitted! It is waiting for admin approval.'
-      );
-      navigate(user?.role === 'admin' ? `/events/${res.data.id}` : '/dashboard');
+     }
+     const res = await createEvent({
+       ...form,
+       image_url,
+       audience_type: audience.type,
+       audience_value: audience.value
+    });
+    toast.success(
+      user?.role === 'admin'
+        ? 'Event created!'
+        : 'Event submitted! It is waiting for admin approval.'
+    );
+     navigate(user?.role === 'admin' ? `/events/${res.data.id}` : '/dashboard');
     } catch (err) {
       setUploading(false);
       toast.error(err.response?.data?.message || 'Failed to create event');
@@ -215,8 +214,9 @@ export default function CreateEvent() {
             onChange={e => setForm({ ...form, description: e.target.value })}
             placeholder="Describe your event..." />
 
-          <button style={styles.btn} onClick={handleSubmit} disabled={uploading}>
-            {uploading ? '⏳ Uploading...' : '🚀 Publish Event'}
+          <button style={{ ...styles.btn, opacity: uploading ? 0.7 : 1 }}
+            onClick={handleSubmit} disabled={uploading}>
+            {uploading ? <><span className="spinner" />Publishing…</> : '🚀 Publish Event'}
           </button>
         </div>
       </div>
