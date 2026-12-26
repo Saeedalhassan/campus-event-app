@@ -3,6 +3,7 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
 const auth = require('../middleware/auth');
+const { createNotification } = require('../config/notifier');
 
 // Admin middleware
 const adminOnly = (req, res, next) => {
