@@ -36,8 +36,10 @@ export default function VerificationBanner() {
     action = { label: 'Complete Profile', to: '/complete-profile' };
   } else if (user.verification_status === 'rejected') {
     message = `Your verification was rejected${user.verification_reason ? ': ' + user.verification_reason : '.'}`;
-    color = '#e74c3c'; action = { label: 'Fix and Resubmit', to: '/complete-profile' };
-  } else if (user.verification_status === 'pending') {
+    color = '#e74c3c';
+    action = { label: 'Fix and Resubmit', to: '/complete-profile' };
+  }
+  else if (user.verification_status === 'pending') {
     message = 'Verification pending. You can browse events. RSVP, comments and ratings unlock once the admin verifies you.';
   } else if (user.organizer_status === 'pending') {
     message = 'Your organizer request is awaiting admin approval. Create Event unlocks once approved.';
