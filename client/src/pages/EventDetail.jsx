@@ -21,7 +21,7 @@ export default function EventDetail() {
   const [newComment, setNewComment] = useState('');
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [likeCount, setLikeCount] = useState(0);
+  const [setLikeCount] = useState(0);
 
   useEffect(() => {
     getEvent(id).then(res => setEvent(res.data));
