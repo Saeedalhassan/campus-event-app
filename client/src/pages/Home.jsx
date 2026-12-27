@@ -3,6 +3,7 @@ import { getEvents } from '../services/api';
 import EventCard from '../components/EventCard';
 import HeroSection from '../components/HeroSection';
 import { useTheme } from '../context/ThemeContext';
+import { Search, SlidersHorizontal } from 'lucide-react';
 
 const CATEGORIES = ['All', 'Tech', 'Sports', 'Arts', 'Music', 'Academic', 'Social'];
 
@@ -69,7 +70,7 @@ export default function Home() {
         {/* SEARCH BAR */}
         <div style={styles.searchRow}>
           <div style={{ ...styles.searchBox, background: colors.card, borderColor: colors.border }}>
-            <span>🔍</span>
+            <Search size={16} />
             <input placeholder="Search events..."
               style={{ ...styles.searchInput, background: 'transparent', color: colors.text }}
               value={search}
@@ -79,9 +80,9 @@ export default function Home() {
           </div>
           <button style={styles.searchBtn} onClick={handleSearch}>Search</button>
           <button
-            style={{ ...styles.filterToggleBtn, background: showFilters ? '#e94560' : colors.card, color: showFilters ? '#fff' : colors.text }}
+            style={{ ...styles.filterToggleBtn, background: showFilters ? '#28a745' : colors.card, color: showFilters ? '#fff' : colors.text }}
             onClick={() => setShowFilters(!showFilters)}>
-            🔧 Filters {activeFilters > 0 && `(${activeFilters})`}
+            <SlidersHorizontal size={16} aria-label="Filters" /> {activeFilters > 0 && activeFilters}
           </button>
         </div>
 
@@ -123,9 +124,9 @@ export default function Home() {
               onClick={() => setCategory(c === 'All' ? '' : c)}
               style={{
                 ...styles.catBtn,
-                background: (category === c || (c === 'All' && !category)) ? '#e94560' : colors.card,
+                background: (category === c || (c === 'All' && !category)) ? '#28a745' : colors.card,
                 color: (category === c || (c === 'All' && !category)) ? '#fff' : colors.text,
-                border: `1px solid ${(category === c || (c === 'All' && !category)) ? '#e94560' : colors.border}`
+                border: `1px solid ${(category === c || (c === 'All' && !category)) ? '#28a745' : colors.border}`
               }}>
               {c}
             </button>
@@ -168,12 +169,12 @@ const styles = {
   searchRow: { display: 'flex', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' },
   searchBox: { display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.8rem 1rem', borderRadius: '10px', border: '1px solid', flex: 1, minWidth: '200px' },
   searchInput: { border: 'none', outline: 'none', fontSize: '1rem', flex: 1 },
-  searchBtn: { padding: '0.8rem 1.5rem', background: '#e94560', color: '#fff', border: 'none', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold' },
+  searchBtn: { padding: '0.8rem 1.5rem', background: '#28a745', color: '#fff', border: 'none', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold' },
   filterToggleBtn: { padding: '0.8rem 1rem', border: '1px solid #ddd', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold' },
   filtersPanel: { padding: '1.5rem', borderRadius: '12px', marginBottom: '1rem', boxShadow: '0 2px 10px rgba(0,0,0,0.1)' },
   filtersGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1rem' },
   filterInput: { width: '100%', padding: '0.7rem', borderRadius: '8px', border: '1px solid', fontSize: '0.9rem', boxSizing: 'border-box', marginTop: '0.3rem' },
-  applyBtn: { padding: '0.6rem 1.2rem', background: '#e94560', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' },
+  applyBtn: { padding: '0.6rem 1.2rem', background: '#28a745', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' },
   clearBtn: { padding: '0.6rem 1.2rem', background: '#999', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer' },
   categories: { display: 'flex', gap: '0.5rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '1.5rem' },
   catBtn: { padding: '0.5rem 1.2rem', borderRadius: '20px', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.9rem' },
@@ -181,3 +182,13 @@ const styles = {
   loading: { textAlign: 'center', padding: '3rem' },
   empty: { textAlign: 'center', padding: '3rem' }
 };
+
+// Compact search and categories
+Object.assign(styles.eventsSection, { padding: '1.5rem 1rem' });
+Object.assign(styles.searchRow, { flexWrap: 'nowrap' });
+Object.assign(styles.searchBox, { minWidth: 0, padding: '0.45rem 0.7rem', borderRadius: '8px' });
+Object.assign(styles.searchInput, { minWidth: 0, width: '100%' });
+Object.assign(styles.searchBtn, { padding: '0 0.9rem', borderRadius: '8px', fontSize: '0.85rem' });
+Object.assign(styles.filterToggleBtn, { padding: '0 0.7rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '0.3rem' });
+Object.assign(styles.categories, { flexWrap: 'nowrap', overflowX: 'auto', justifyContent: 'flex-start', gap: '0.4rem', paddingBottom: '0.4rem', marginBottom: '1rem' });
+Object.assign(styles.catBtn, { flexShrink: 0, padding: '0.35rem 0.85rem', fontSize: '0.8rem' });

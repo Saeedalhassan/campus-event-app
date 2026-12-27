@@ -10,7 +10,7 @@ body {
   background: #0a0a0a;
 }
 
-input, textarea, select, button {
+input, textarea, select {
   font-size: 16px !important;
 }
 
