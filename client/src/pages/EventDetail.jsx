@@ -10,6 +10,7 @@ import ExportAttendees from '../components/ExportAttendees';
 import EventRating from '../components/EventRating';
 import { askConfirm } from '../components/ConfirmBox';
 import { Check, HelpCircle, X } from 'lucide-react';
+import { Send } from 'lucide-react';
 
 export default function EventDetail() {
   const { id } = useParams();
@@ -171,14 +172,16 @@ export default function EventDetail() {
             ))}
 
             {user ? (
-              <div style={styles.addComment}>
-                <textarea placeholder="Write a comment..."
-                  style={{ ...styles.commentInput, background: colors.input, color: colors.text, borderColor: colors.border }}
-                  value={newComment} onChange={e => setNewComment(e.target.value)} />
-                <button style={styles.submitComment} onClick={() => handleAddComment(newComment)}>
-                  Post Comment
-                </button>
-              </div>
+              <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.8rem' }}>
+  <input value={newComment} onChange={e => setNewComment(e.target.value)}
+    onKeyDown={e => e.key === 'Enter' && handleAddComment(newComment)}
+    placeholder="Write a comment..."
+    style={{ flex: 1, minWidth: 0, padding: '0.55rem 0.9rem', borderRadius: 20, border: `1px solid ${colors.border}`, background: colors.input, color: colors.text }} />
+  <button onClick={() => handleAddComment(newComment)} aria-label="Send comment"
+    style={{ background: 'none', border: 'none', color: '#28a745', cursor: 'pointer' }}>
+    <Send size={22} />
+  </button>
+</div>
             ) : (
               <p style={{ color: colors.subtext }}>Login to leave a comment</p>
             )}
@@ -191,74 +194,51 @@ export default function EventDetail() {
 
 function CommentItem({ comment, replies, user, colors, onDelete, onReply }) {
   const [showReply, setShowReply] = useState(false);
-  const [replyText, setReplyText] = useState('');
+  const [text, setText] = useState('');
 
-  const handleReply = () => {
-    if (!replyText.trim()) return;
-    onReply(comment.id, replyText);
-    setReplyText('');
+  const send = () => {
+    if (!text.trim()) return;
+    onReply(comment.id, text);
+    setText('');
     setShowReply(false);
   };
 
-  return (
-    <div style={{ marginBottom: '1rem' }}>
-      <div style={{ ...styles.comment, background: colors.background }}>
-        <div style={styles.commentHeader}>
-          <strong style={{ color: colors.text }}>{comment.name}</strong>
-          <span style={{ color: colors.subtext, fontSize: '0.8rem' }}>
-            {new Date(comment.created_at).toLocaleString()}
-          </span>
-        </div>
-        <p style={{ color: colors.subtext, margin: '0.3rem 0' }}>{comment.content}</p>
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
-          {user && (
-            <button style={styles.replyBtn} onClick={() => setShowReply(!showReply)}>
-              💬 Reply
-            </button>
-          )}
-          {user && user.id === comment.user_id && (
-            <button style={styles.deleteComment} onClick={() => askConfirm({ title: 'Delete comment', message: 'Delete this comment?', confirmText: 'Delete', busyText: 'Deleting…', danger: true, onConfirm: () => onDelete(comment.id) })}>
-              🗑 Delete
-            </button>
-          )}
-        </div>
+  const link = { background: 'none', border: 'none', color: colors.subtext, cursor: 'pointer', fontSize: '0.75rem', fontWeight: 600, padding: 0 };
 
+  const row = (c, isReply) => (
+    <div key={c.id} style={{ display: 'flex', gap: '0.5rem', marginTop: '0.6rem' }}>
+      <img alt="" src={c.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=28a745&color=fff`}
+        style={{ width: isReply ? 24 : 32, height: isReply ? 24 : 32, borderRadius: '50%', objectFit: 'cover' }} />
+      <div style={{ minWidth: 0 }}>
+        <div style={{ background: colors.background, borderRadius: 14, padding: '0.45rem 0.75rem' }}>
+          <div style={{ color: colors.text, fontWeight: 600, fontSize: '0.8rem' }}>{c.name}</div>
+          <div style={{ color: colors.text, fontSize: '0.85rem', overflowWrap: 'anywhere' }}>{c.content}</div>
+        </div>
+        <div style={{ display: 'flex', gap: '0.9rem', padding: '0.2rem 0.75rem' }}>
+          <span style={{ color: colors.subtext, fontSize: '0.72rem' }}>{new Date(c.created_at).toLocaleDateString()}</span>
+          {user && <button style={link} onClick={() => setShowReply(true)}>Reply</button>}
+          {user && user.id === c.user_id && (
+            <button style={link} onClick={() => askConfirm({ title: 'Delete comment', message: 'Delete this comment?', confirmText: 'Delete', busyText: 'Deleting…', danger: true, onConfirm: () => onDelete(c.id) })}>Delete</button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div>
+      {row(comment, false)}
+      <div style={{ marginLeft: 40 }}>
+        {replies.map(r => row(r, true))}
         {showReply && (
-          <div style={{ marginTop: '0.5rem' }}>
-            <textarea
-              placeholder={`Reply to ${comment.name}...`}
-              style={{ ...styles.commentInput, background: colors.input, color: colors.text, borderColor: colors.border, height: '60px' }}
-              value={replyText}
-              onChange={e => setReplyText(e.target.value)}
-            />
-            <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.3rem' }}>
-              <button style={styles.submitComment} onClick={handleReply}>Reply</button>
-              <button style={{ ...styles.submitComment, background: '#999' }} onClick={() => setShowReply(false)}>Cancel</button>
-            </div>
+          <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.4rem' }}>
+            <input autoFocus value={text} onChange={e => setText(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && send()} placeholder={`Reply to ${comment.name}...`}
+              style={{ flex: 1, minWidth: 0, padding: '0.45rem 0.8rem', borderRadius: 20, border: `1px solid ${colors.border}`, background: colors.input, color: colors.text }} />
+            <button onClick={send} aria-label="Send reply" style={{ background: 'none', border: 'none', color: '#28a745', cursor: 'pointer' }}><Send size={20} /></button>
           </div>
         )}
       </div>
-
-      {replies.length > 0 && (
-        <div style={{ marginLeft: '1.5rem', borderLeft: '2px solid #e94560', paddingLeft: '1rem' }}>
-          {replies.map(reply => (
-            <div key={reply.id} style={{ ...styles.comment, background: colors.background, marginTop: '0.5rem' }}>
-              <div style={styles.commentHeader}>
-                <strong style={{ color: colors.text }}>{reply.name}</strong>
-                <span style={{ color: colors.subtext, fontSize: '0.75rem' }}>
-                  {new Date(reply.created_at).toLocaleString()}
-                </span>
-              </div>
-              <p style={{ color: colors.subtext, margin: '0.3rem 0' }}>{reply.content}</p>
-              {user && user.id === reply.user_id && (
-                <button style={styles.deleteComment} onClick={() => askConfirm({ title: 'Delete comment', message: 'Delete this comment?', confirmText: 'Delete', busyText: 'Deleting…', danger: true, onConfirm: () => onDelete(reply.id) })}>
-                  🗑 Delete
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
