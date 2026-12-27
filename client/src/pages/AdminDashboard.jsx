@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { toast } from 'react-toastify';
+import { BarChart3, Calendar, GraduationCap, Megaphone, Users, Clock, CheckCircle, MessageCircle } from 'lucide-react';
 import {
   adminGetStats, adminGetUsers, adminGetEvents,
   adminApproveEvent, adminRejectEvent,
@@ -147,7 +148,7 @@ const handleDeleteEvent = (id) => askConfirm({
                 background: activeTab === tab ? '#2E7D32' : colors.card,
                 color: activeTab === tab ? '#fff' : colors.text
               }}>
-              {tab === 'stats' ? '📊 Stats' : tab === 'events' ? '📅 Events' : tab === 'students' ? '🎓 Students' : tab === 'organizers' ? '📢 Organizers' : '👥 Users'}
+              {tab === 'stats' ? <><BarChart3 size={14} /> Stats</> : tab === 'events' ? <><Calendar size={14} /> Events</> : tab === 'students' ? <><GraduationCap size={14} /> Students</> : tab === 'organizers' ? <><Megaphone size={14} /> Organizers</> : <><Users size={14} /> Users</>}
               {tab === 'students' && stats.pendingStudents > 0 && (
               <span style={styles.badge}>{stats.pendingStudents}</span>
               )}
@@ -165,15 +166,15 @@ const handleDeleteEvent = (id) => askConfirm({
         {activeTab === 'stats' && (
           <div style={styles.statsGrid}>
             {[
-              { label: 'Total Users', value: stats.totalUsers, icon: '👥', color: '#3498db' },
-              { label: 'Total Events', value: stats.totalEvents, icon: '📅', color: '#2E7D32' },
-              { label: 'Pending Events', value: stats.pendingEvents, icon: '⏳', color: '#f39c12' },
-              { label: 'Total RSVPs', value: stats.totalRsvps, icon: '✅', color: '#9b59b6' },
-              { label: 'Total Comments', value: stats.totalComments, icon: '💬', color: '#1abc9c' }
+              { label: 'Total Users', value: stats.totalUsers,icon: <Users /> , color: '#3498db' },
+              { label: 'Total Events', value: stats.totalEvents, icon: <Calendar />, color: '#2E7D32' },
+              { label: 'Pending Events', value: stats.pendingEvents, icon: <Clock />, color: '#f39c12' },
+              { label: 'Total RSVPs', value: stats.totalRsvps, icon: <CheckCircle />, color: '#9b59b6' },
+              { label: 'Total Comments', value: stats.totalComments, icon: <MessageCircle />, color: '#1abc9c' }
             ].map(s => (
               <div key={s.label} style={{ ...styles.statCard, background: colors.card }}>
-                <span style={{ fontSize: '2rem' }}>{s.icon}</span>
-                <strong style={{ color: s.color, fontSize: '2rem' }}>{s.value || 0}</strong>
+                <span style={{ fontSize: '1.3rem' }}>{s.icon}</span>
+                <strong style={{ color: s.color, fontSize: '1.3rem' }}>{s.value || 0}</strong>
                 <span style={{ color: colors.subtext, fontSize: '0.85rem' }}>{s.label}</span>
               </div>
             ))}
@@ -345,3 +346,14 @@ const styles = {
   rejectInput: { width: '100%', padding: '0.7rem', borderRadius: '8px', border: '1px solid', fontSize: '0.9rem', boxSizing: 'border-box', height: '80px', resize: 'vertical' },
   select: { padding: '0.4rem', borderRadius: '5px', border: '1px solid #ddd', cursor: 'pointer' }
 };
+
+// Compact admin panel
+Object.assign(styles.page, { padding: '1rem 0.75rem' });
+Object.assign(styles.header, { marginBottom: '0.8rem' });
+Object.assign(styles.tabs, { flexWrap: 'nowrap', overflowX: 'auto', gap: '0.4rem', paddingBottom: '0.3rem', marginBottom: '1rem' });
+Object.assign(styles.tab, { flexShrink: 0, display: 'flex', alignItems: 'center', gap: '0.3rem', padding: '0.4rem 0.8rem', fontSize: '0.8rem' });
+Object.assign(styles.statsGrid, { gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '0.6rem' });
+Object.assign(styles.statCard, { padding: '0.8rem', alignItems: 'center', gap: '0.1rem' });
+Object.assign(styles.row, { padding: '0.7rem', gap: '0.5rem', marginBottom: '0.5rem', fontSize: '0.85rem' });
+[styles.approveBtn, styles.rejectBtn, styles.viewBtn, styles.deleteBtn].forEach(b =>
+  Object.assign(b, { padding: '0.35rem 0.7rem', fontSize: '0.78rem' }));
