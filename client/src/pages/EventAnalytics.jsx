@@ -4,12 +4,13 @@ import { getEventAnalytics, getEvent } from '../services/api';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
+import { Eye, User, CheckCircle, HelpCircle, XCircle, Heart, Bookmark, MessageCircle, Star, BarChart3, ClipboardList, TrendingUp, Trophy } from 'lucide-react';
 
 function StatCard({ icon, label, value, color }) {
   const { colors } = useTheme();
   return (
     <div style={{ ...styles.statCard, background: colors.card }}>
-      <div style={{ fontSize: '2rem' }}>{icon}</div>
+      <div style={{ color }}>{icon}</div>
       <div style={{ ...styles.statValue, color }}>{value}</div>
       <div style={{ color: colors.subtext, fontSize: '0.85rem' }}>{label}</div>
     </div>
@@ -38,7 +39,7 @@ export default function EventAnalytics() {
 
   if (!analytics || !event) return (
     <div style={{ padding: '2rem', textAlign: 'center' }}>
-      <p style={{ color: colors.text, fontSize: '1.5rem' }}>⏳ Loading analytics...</p>
+      <p style={{ color: colors.text, fontSize: '1.5rem' }}>Loading analytics...</p>
     </div>
   );
 
@@ -54,26 +55,26 @@ export default function EventAnalytics() {
         </button>
 
         <div style={styles.header}>
-          <h2 style={{ color: colors.text }}>📊 Event Analytics</h2>
+          <h2 style={{ color: colors.text }}><BarChart3 size={18} /> Event Analytics</h2>
           <h3 style={{ color: colors.subtext, fontWeight: 'normal' }}>{event.title}</h3>
         </div>
 
         {/* MAIN STATS */}
         <div style={styles.statsGrid}>
-          <StatCard icon="👁️" label="Total Views" value={analytics.views} color="#3498db" />
-          <StatCard icon="👤" label="Unique Viewers" value={analytics.uniqueViews} color="#9b59b6" />
-          <StatCard icon="✅" label="Going" value={analytics.going} color="#2ecc71" />
-          <StatCard icon="🤔" label="Maybe" value={analytics.maybe} color="#f39c12" />
-          <StatCard icon="❌" label="Not Going" value={analytics.not_going} color="#e74c3c" />
-          <StatCard icon="❤️" label="Likes" value={analytics.likes} color="#e94560" />
-          <StatCard icon="🔖" label="Saves" value={analytics.saves} color="#f39c12" />
-          <StatCard icon="💬" label="Comments" value={analytics.comments} color="#1abc9c" />
-          <StatCard icon="⭐" label="Avg Rating" value={analytics.avgRating.toFixed(1)} color="#f39c12" />
+          <StatCard icon={<Eye />} label="Total Views" value={analytics.views} color="#3498db" />
+          <StatCard icon={<User />} label="Unique Viewers" value={analytics.uniqueViews} color="#9b59b6" />
+          <StatCard icon={<CheckCircle />} label="Going" value={analytics.going} color="#2ecc71" />
+          <StatCard icon={<HelpCircle />} label="Maybe" value={analytics.maybe} color="#f39c12" />
+          <StatCard icon={<XCircle />} label="Not Going" value={analytics.not_going} color="#e74c3c" />
+          <StatCard icon={<Heart />} label="Likes" value={analytics.likes} color="#e74c3c" />
+          <StatCard icon={<Bookmark />} label="Saves" value={analytics.saves} color="#f39c12" />
+          <StatCard icon={<MessageCircle />} label="Comments" value={analytics.comments} color="#1abc9c" />
+          <StatCard icon={<Star />} label="Avg Rating" value={analytics.avgRating.toFixed(1)} color="#f39c12" />
         </div>
 
         {/* RSVP BREAKDOWN */}
         <div style={{ ...styles.section, background: colors.card }}>
-          <h3 style={{ color: colors.text, marginBottom: '1rem' }}>📋 RSVP Breakdown</h3>
+          <h3 style={{ color: colors.text, marginBottom: '1rem' }}><ClipboardList size={16} /> RSVP Breakdown</h3>
           {totalRsvps === 0 ? (
             <p style={{ color: colors.subtext }}>No RSVPs yet</p>
           ) : (
@@ -84,9 +85,9 @@ export default function EventAnalytics() {
                 <div style={{ ...styles.progressFill, width: `${(analytics.not_going / totalRsvps) * 100}%`, background: '#e74c3c' }} />
               </div>
               <div style={styles.rsvpLegend}>
-                <span style={{ color: '#2ecc71' }}>✅ Going: {analytics.going}</span>
-                <span style={{ color: '#f39c12' }}>🤔 Maybe: {analytics.maybe}</span>
-                <span style={{ color: '#e74c3c' }}>❌ Not Going: {analytics.not_going}</span>
+                <span style={{ color: '#2ecc71' }}> Going: {analytics.going}</span>
+                <span style={{ color: '#f39c12' }}> Maybe: {analytics.maybe}</span>
+                <span style={{ color: '#e74c3c' }}> Not Going: {analytics.not_going}</span>
               </div>
             </>
           )}
@@ -94,7 +95,7 @@ export default function EventAnalytics() {
 
         {/* VIEWS BY DAY */}
         <div style={{ ...styles.section, background: colors.card }}>
-          <h3 style={{ color: colors.text, marginBottom: '1rem' }}>📈 Views Last 7 Days</h3>
+          <h3 style={{ color: colors.text, marginBottom: '1rem' }}><TrendingUp size={16} /> Views Last 7 Days</h3>
           {analytics.viewsByDay.length === 0 ? (
             <p style={{ color: colors.subtext }}>No view data yet</p>
           ) : (
@@ -120,7 +121,7 @@ export default function EventAnalytics() {
 
         {/* ENGAGEMENT SCORE */}
         <div style={{ ...styles.section, background: colors.card }}>
-          <h3 style={{ color: colors.text, marginBottom: '0.5rem' }}>🏆 Engagement Score</h3>
+          <h3 style={{ color: colors.text, marginBottom: '0.5rem' }}><Trophy size={16} /> Engagement Score</h3>
           <p style={{ color: colors.subtext, fontSize: '0.85rem', marginBottom: '1rem' }}>
             Based on views, likes, comments and RSVPs
           </p>

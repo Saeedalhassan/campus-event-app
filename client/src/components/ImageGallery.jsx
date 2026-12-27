@@ -3,6 +3,8 @@ import { getGallery, addGalleryImage, deleteGalleryImage } from '../services/api
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { toast } from 'react-toastify';
+import { Image, Camera, Trash2 } from 'lucide-react';
+import { askConfirm } from './ConfirmBox';
 
 export default function ImageGallery({ eventId, organizerId }) {
   const { user } = useAuth();
@@ -36,8 +38,10 @@ export default function ImageGallery({ eventId, organizerId }) {
     }
   };
 
-  const handleDelete = async (imageId) => {
-    if (!window.confirm('Delete this image?')) return;
+ const handleDelete = (imageId) => askConfirm({
+  title: 'Delete photo', message: 'Delete this photo from the gallery?',
+  confirmText: 'Delete', busyText: 'Deleting…', danger: true,
+  onConfirm: async () => {
     try {
       await deleteGalleryImage(imageId);
       setImages(images.filter(img => img.id !== imageId));
@@ -46,14 +50,15 @@ export default function ImageGallery({ eventId, organizerId }) {
     } catch (err) {
       toast.error('Failed to delete image');
     }
-  };
+  }
+});
 
   const isOrganizer = user && user.id === organizerId;
 
   return (
     <div style={styles.container}>
       <h3 style={{ color: colors.text, marginBottom: '1rem' }}>
-        🖼️ Photo Gallery ({images.length})
+        <Image size={16} /> Photo Gallery ({images.length})
       </h3>
 
       {/* UPLOAD SECTION - only for organizer */}
@@ -70,7 +75,7 @@ export default function ImageGallery({ eventId, organizerId }) {
             onChange={e => setCaption(e.target.value)}
           />
           <button style={styles.uploadBtn} onClick={handleUpload} disabled={uploading}>
-            {uploading ? '⏳ Uploading...' : 'Add to Gallery'}
+            {uploading ? 'Uploading...' : 'Add to Gallery'}
           </button>
         </div>
       )}
@@ -78,7 +83,7 @@ export default function ImageGallery({ eventId, organizerId }) {
       {/* GALLERY GRID */}
       {images.length === 0 ? (
         <div style={styles.empty}>
-          <p style={{ fontSize: '2rem' }}>📷</p>
+          <p style={{ fontSize: '2rem' }}><Camera size={32} /></p>
           <p style={{ color: colors.subtext }}>No photos yet</p>
         </div>
       ) : (
@@ -96,7 +101,7 @@ export default function ImageGallery({ eventId, organizerId }) {
               {isOrganizer && (
                 <button style={styles.deleteImgBtn}
                   onClick={e => { e.stopPropagation(); handleDelete(img.id); }}>
-                  🗑
+                  <Trash2 size={14} />
                 </button>
               )}
             </div>

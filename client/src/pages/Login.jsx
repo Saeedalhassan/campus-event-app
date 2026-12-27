@@ -146,7 +146,7 @@ export default function Login() {
           {loading ? (
             <><span className="spinner" />{isLogin ? 'Logging in…' : 'Creating account…'}</>
           ) : (
-            isLogin ? '🔑 Login' : '✅ Register'
+            isLogin ? 'Login' : 'Register'
           )}
         </button>
         {isLogin && (
