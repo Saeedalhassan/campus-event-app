@@ -9,6 +9,7 @@ import Announcements from '../components/Announcements';
 import ExportAttendees from '../components/ExportAttendees';
 import EventRating from '../components/EventRating';
 import { askConfirm } from '../components/ConfirmBox';
+import { Check, HelpCircle, X } from 'lucide-react';
 
 export default function EventDetail() {
   const { id } = useParams();
@@ -133,9 +134,9 @@ export default function EventDetail() {
           <p style={{ ...styles.description, color: colors.subtext }}>{event.description}</p>
 
           <div style={styles.rsvpButtons}>
-            <button style={{ ...styles.rsvpBtn, background: '#2ecc71' }} onClick={() => handleRsvp('going')}>✅ Going</button>
-            <button style={{ ...styles.rsvpBtn, background: '#f39c12' }} onClick={() => handleRsvp('maybe')}>🤔 Maybe</button>
-            <button style={{ ...styles.rsvpBtn, background: '#e74c3c' }} onClick={() => handleRsvp('not_going')}>❌ Not Going</button>
+            <button style={{ ...styles.rsvpBtn, background: '#2ecc71' }} onClick={() => handleRsvp('going')}><Check size={14} /> Going</button>
+            <button style={{ ...styles.rsvpBtn, background: '#f39c12' }} onClick={() => handleRsvp('maybe')}><HelpCircle size={14} /> Maybe</button>
+            <button style={{ ...styles.rsvpBtn, background: '#e74c3c' }} onClick={() => handleRsvp('not_going')}><X size={14} /> Not Going</button>
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -283,3 +284,8 @@ const styles = {
   commentInput: { width: '100%', padding: '0.8rem', borderRadius: '8px', border: '1px solid', fontSize: '1rem', boxSizing: 'border-box', height: '80px', resize: 'vertical' },
   submitComment: { marginTop: '0.5rem', padding: '0.6rem 1.5rem', background: '#1a1a2e', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }
 };
+
+// Compact event page
+Object.assign(styles.rsvpButtons, { flexWrap: 'nowrap', gap: '0.4rem' });
+Object.assign(styles.rsvpBtn, { flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.25rem', padding: '0.5rem 0.3rem', fontSize: '0.8rem', whiteSpace: 'nowrap' });
+if (styles.title) Object.assign(styles.title, { fontSize: '1.35rem' });

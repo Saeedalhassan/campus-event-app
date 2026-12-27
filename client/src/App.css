@@ -56,3 +56,9 @@ a:hover {
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+@media (max-width: 767px) {
+  h1 { font-size: 1.45rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.05rem; }
+}
