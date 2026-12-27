@@ -4,6 +4,7 @@ import { useTheme } from '../context/ThemeContext';
 import MobileNav from './MobileNav';
 import NotificationBell from './NotificationBell';
 import { useState, useEffect } from 'react';
+import { Calendar, Trophy, Users, User, Shield, Sun, Moon } from 'lucide-react';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -45,27 +46,27 @@ export default function Navbar() {
         {user ? (
           <>
             <Link to="/dashboard" style={styles.link}>Dashboard</Link>
-            <Link to="/calendar" style={styles.link}>📅 Calendar</Link>
-            <Link to="/leaderboard" style={styles.link}>🏆 Leaderboard</Link>
-            <Link to="/unions" style={styles.link}>🤝 Unions</Link>
+            <Link to="/calendar" style={styles.link}><Calendar size={14} /> Calendar</Link>
+            <Link to="/leaderboard" style={styles.link}><Trophy size={14} /> Leaderboard</Link>
+            <Link to="/unions" style={styles.link}><Users size={14} /> Unions</Link>
             {user.role !== 'student' && (
             <Link to="/create-event" style={styles.createBtn}>+ Create Event</Link>
             )}
-            <Link to={`/profile/${user.id}`} style={styles.link}>👤 {user.name.split(' ')[0]}</Link>
+            <Link to={`/profile/${user.id}`} style={styles.link}><User size={14} /> {user.name.split(' ')[0]}</Link>
             {user.role === 'admin' && (
-              <Link to="/admin" style={{ ...styles.link, color:'#fff', fontWeight: 'bold' }}>🛡️ Admin</Link>
+              <Link to="/admin" style={{ ...styles.link, color:'#fff', fontWeight: 'bold' }}><Shield size={14} /> Admin</Link>
             )}
             <NotificationBell />
           </>
         ) : (
           <>
             <Link to="/about" style={styles.link}>About</Link>
-            <Link to="/leaderboard" style={styles.link}>🏆 Leaderboard</Link>
+            <Link to="/leaderboard" style={styles.link}><Trophy size={14} /> Leaderboard</Link>
             <Link to="/login" style={styles.loginBtn}>Login</Link>
           </>
         )}
         <button onClick={toggleTheme} style={styles.themeBtn}>
-          {darkMode ? '☀️' : '🌙'}
+          {darkMode ? <Sun size={16} /> : <Moon size={16} />}
         </button>
         {user && (
           <button onClick={handleLogout} style={styles.logoutBtn}>Logout</button>

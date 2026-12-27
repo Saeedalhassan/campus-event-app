@@ -63,3 +63,5 @@ a:hover { opacity: 0.85;
   h2 { font-size: 1.25rem; }
   h3 { font-size: 1.05rem; }
 }
+
+svg.lucide { vertical-align: middle; }

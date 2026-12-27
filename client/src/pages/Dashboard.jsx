@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { toast } from 'react-toastify';
 import { askConfirm } from '../components/ConfirmBox';
+import { Calendar, Bookmark, CheckCircle, PlusCircle, BarChart3, Inbox, MapPin } from 'lucide-react';
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -38,9 +39,9 @@ export default function Dashboard() {
 });
 
   const getStatusBadge = (status) => {
-    if (status === 'approved') return { label: '✅ Approved', color: '#2E7D32' };
-    if (status === 'pending') return { label: '⏳ Pending Approval', color: '#f39c12' };
-    if (status === 'rejected') return { label: '❌ Rejected', color: '#e74c3c' };
+    if (status === 'approved') return { label: 'Approved', color: '#2E7D32' };
+    if (status === 'pending') return { label: 'Pending Approval', color: '#f39c12' };
+    if (status === 'rejected') return { label: 'Rejected', color: '#e74c3c' };
     return { label: status, color: '#999' };
   };
 
@@ -49,9 +50,9 @@ export default function Dashboard() {
       <div style={styles.container}>
         <div style={styles.header}>
           <h2 style={{ color: colors.text }}>
-            {user?.role === 'student' ? '🎓 Student Dashboard' :
-              user?.role === 'organizer' ? '📢 Organizer Dashboard' :
-                '🛡️ Admin Dashboard'}
+            {user?.role === 'student' ? ' Student Dashboard' :
+              user?.role === 'organizer' ? 'Organizer Dashboard' :
+                '<Shield size={14} />Admin Dashboard'}
           </h2>
           <p style={{ color: colors.subtext }}>
             Welcome back, <strong style={{ color: '#4CAF50' }}>{user?.name}</strong>
@@ -64,22 +65,22 @@ export default function Dashboard() {
             <>
               <button onClick={() => setActiveTab('rsvps')}
                 style={{ ...styles.tab, background: activeTab === 'rsvps' ? '#2E7D32' : colors.card, color: activeTab === 'rsvps' ? '#fff' : colors.text }}>
-                ✅ My RSVPs
+                <CheckCircle size={14} /> My RSVPs
               </button>
               <button onClick={() => setActiveTab('saved')}
                 style={{ ...styles.tab, background: activeTab === 'saved' ? '#2E7D32' : colors.card, color: activeTab === 'saved' ? '#fff' : colors.text }}>
-                🔖 Saved Events
+                <Bookmark size={14} /> Saved Events
               </button>
             </>
           ) : (
             <>
               <button onClick={() => setActiveTab('my-events')}
                 style={{ ...styles.tab, background: activeTab === 'my-events' ? '#2E7D32' : colors.card, color: activeTab === 'my-events' ? '#fff' : colors.text }}>
-                📅 My Events
+                <Calendar size={14} /> My Events
               </button>
               <button onClick={() => setActiveTab('saved')}
                 style={{ ...styles.tab, background: activeTab === 'saved' ? '#2E7D32' : colors.card, color: activeTab === 'saved' ? '#fff' : colors.text }}>
-                🔖 Saved Events
+                <Bookmark size={14} /> Saved Events
               </button>
             </>
           )}
@@ -90,7 +91,7 @@ export default function Dashboard() {
           <div>
             {savedEvents.length === 0 ? (
               <div style={styles.empty}>
-                <p style={{ fontSize: '3rem' }}>📭</p>
+                <p style={{ fontSize: '3rem' }}><Inbox size={32} /></p>
                 <p style={{ color: colors.subtext }}>You haven't RSVPed to any events yet</p>
                 <button style={styles.browseBtn} onClick={() => navigate('/')}>
                   Browse Events
@@ -102,7 +103,7 @@ export default function Dashboard() {
                   <div>
                     <strong style={{ color: colors.text }}>{e.title}</strong>
                     <p style={{ color: colors.subtext, margin: '0.2rem 0 0', fontSize: '0.85rem' }}>
-                      📍 {e.location} — 🗓 {new Date(e.start_time).toLocaleDateString()}
+                      <MapPin size={14} /> {e.location} — 🗓 {new Date(e.start_time).toLocaleDateString()}
                     </p>
                   </div>
                   <button style={styles.viewBtn} onClick={() => navigate(`/events/${e.id}`)}>
@@ -118,11 +119,11 @@ export default function Dashboard() {
         {activeTab === 'my-events' && user?.role !== 'student' && (
           <div>
             <button style={styles.createBtn} onClick={() => navigate('/create-event')}>
-              ➕ Create New Event
+              <PlusCircle size={14} /> Create New Event
             </button>
             {myEvents.length === 0 ? (
               <div style={styles.empty}>
-                <p style={{ fontSize: '3rem' }}>📭</p>
+                <p style={{ fontSize: '3rem' }}><Inbox size={32} /></p>
                 <p style={{ color: colors.subtext }}>You haven't created any events yet</p>
               </div>
             ) : (
@@ -138,7 +139,7 @@ export default function Dashboard() {
                         </span>
                       </div>
                       <p style={{ color: colors.subtext, margin: '0.2rem 0 0', fontSize: '0.85rem' }}>
-                        📍 {e.location} — 🗓 {new Date(e.start_time).toLocaleDateString()}
+                        <MapPin size={14} /> {e.location} — 🗓 {new Date(e.start_time).toLocaleDateString()}
                       </p>
                       {e.status === 'rejected' && e.rejection_reason && (
                         <p style={{ color: '#e74c3c', margin: '0.3rem 0 0', fontSize: '0.85rem' }}>
@@ -148,7 +149,7 @@ export default function Dashboard() {
                     </div>
                     <div style={styles.rowActions}>
                       <button style={styles.viewBtn} onClick={() => navigate(`/events/${e.id}`)}>View</button>
-                      <button style={styles.analyticsBtn} onClick={() => navigate(`/analytics/${e.id}`)}>📊</button>
+                      <button style={styles.analyticsBtn} onClick={() => navigate(`/analytics/${e.id}`)}><BarChart3 size={14} /></button>
                       <button style={styles.deleteBtn} onClick={() => handleDelete(e.id)}>Delete</button>
                     </div>
                   </div>
@@ -163,7 +164,7 @@ export default function Dashboard() {
           <div>
             {savedEvents.length === 0 ? (
               <div style={styles.empty}>
-                <p style={{ fontSize: '3rem' }}>🔖</p>
+                <p style={{ fontSize: '3rem' }}><Bookmark size={14} /></p>
                 <p style={{ color: colors.subtext }}>No saved events yet</p>
                 <button style={styles.browseBtn} onClick={() => navigate('/')}>
                   Browse Events
@@ -175,7 +176,7 @@ export default function Dashboard() {
                   <div>
                     <strong style={{ color: colors.text }}>{e.title}</strong>
                     <p style={{ color: colors.subtext, margin: '0.2rem 0 0', fontSize: '0.85rem' }}>
-                      📍 {e.location} — 🗓 {new Date(e.start_time).toLocaleDateString()}
+                      <MapPin size={14} /> {e.location} — 🗓 {new Date(e.start_time).toLocaleDateString()}
                     </p>
                   </div>
                   <button style={styles.viewBtn} onClick={() => navigate(`/events/${e.id}`)}>View</button>
