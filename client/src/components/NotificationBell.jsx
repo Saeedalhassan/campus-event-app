@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { getNotifications, markAllRead, deleteNotification } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { Bell } from 'lucide-react';
 
 export default function NotificationBell() {
   const { user } = useAuth();
@@ -63,7 +64,7 @@ export default function NotificationBell() {
   return (
     <div ref={ref} style={styles.container}>
       <button style={styles.bell} onClick={() => setOpen(!open)}>
-        🔔
+        <Bell size={20} color="#fff" />
         {unreadCount > 0 && (
           <span style={styles.badge}>{unreadCount > 9 ? '9+' : unreadCount}</span>
         )}
@@ -119,7 +120,7 @@ export default function NotificationBell() {
 const styles = {
   container: { position: 'relative' },
   bell: {
-    background: 'transparent', border: '1px solid #fff',
+    background: 'transparent', border: 'none',
     color: '#fff', fontSize: '1.1rem', padding: '0.4rem 0.6rem',
     borderRadius: '8px', cursor: 'pointer', position: 'relative'
   },

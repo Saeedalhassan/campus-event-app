@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import { MapPin, Calendar, Clock, User } from 'lucide-react';
 
 export default function EventCard({ event }) {
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ export default function EventCard({ event }) {
     Music: '#e74c3c',
     Academic: '#f39c12',
     Social: '#1abc9c',
-    Default: '#e94560'
+    Default: '#28a745'
   };
 
   const catColor = categoryColors[event.category] || categoryColors.Default;
@@ -36,23 +37,23 @@ export default function EventCard({ event }) {
         <h3 style={{ ...styles.title, color: colors.text }}>{event.title}</h3>
         <div style={styles.details}>
           <p style={{ ...styles.detail, color: colors.subtext }}>
-            📍 {event.location}
+            <MapPin size={13} /> {event.location}
           </p>
           <p style={{ ...styles.detail, color: colors.subtext }}>
-            🗓 {new Date(event.start_time).toLocaleDateString('en-US', {
+            <Calendar size={13} /> {new Date(event.start_time).toLocaleDateString('en-US', {
               weekday: 'short', month: 'short', day: 'numeric'
             })}
           </p>
           <p style={{ ...styles.detail, color: colors.subtext }}>
-            ⏰ {new Date(event.start_time).toLocaleTimeString('en-US', {
+            <Clock size={13} /> {new Date(event.start_time).toLocaleTimeString('en-US', {
               hour: '2-digit', minute: '2-digit'
             })}
           </p>
         </div>
         <div style={styles.footer}>
          <span style={{ ...styles.organizer, color: colors.subtext }}>
-           👤 <span
-            style={{ color: '#e94560', cursor: 'pointer', fontWeight: 'bold' }}
+           <User size={13} /> <span
+            style={{ color: '#28a745', cursor: 'pointer', fontWeight: 'bold' }}
             onClick={e => { e.stopPropagation(); navigate(`/profile/${event.organizer_id}`); }}>
             {event.organizer_name}
            </span>
