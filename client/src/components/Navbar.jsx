@@ -33,7 +33,7 @@ export default function Navbar() {
   return (
     <nav style={{
       ...styles.nav,
-      background: scrolled ? 'rgba(13,31,13,0.98)' : '#0d1f0d',
+      background: scrolled ? '#28a745' : '#28a745',
       boxShadow: scrolled ? '0 2px 20px rgba(0,0,0,0.5)' : 'none'
     }}>
       <Link to="/" style={styles.brand}>
@@ -53,7 +53,7 @@ export default function Navbar() {
             )}
             <Link to={`/profile/${user.id}`} style={styles.link}>👤 {user.name.split(' ')[0]}</Link>
             {user.role === 'admin' && (
-              <Link to="/admin" style={{ ...styles.link, color: '#4CAF50', fontWeight: 'bold' }}>🛡️ Admin</Link>
+              <Link to="/admin" style={{ ...styles.link, color:'#fff', fontWeight: 'bold' }}>🛡️ Admin</Link>
             )}
             <NotificationBell />
           </>
@@ -95,3 +95,9 @@ Object.assign(styles.links, { gap: '0.65rem', flex: 1, justifyContent: 'flex-end
 Object.assign(styles.link, { fontSize: '0.85rem', whiteSpace: 'nowrap' });
 Object.assign(styles.createBtn, { fontSize: '0.8rem', padding: '0.45rem 0.8rem', whiteSpace: 'nowrap' });
 Object.assign(styles.logoutBtn, { fontSize: '0.8rem', padding: '0.35rem 0.7rem' });
+
+// Match the phone's green bar
+Object.assign(styles.brandUDS, { color: '#fff' });
+Object.assign(styles.createBtn, { background: '#fff', color: '#1e7e34' });
+Object.assign(styles.loginBtn, { color: '#fff', border: '1px solid #fff' });
+Object.assign(styles.logoutBtn, { color: '#fff', border: '1px solid #fff' });

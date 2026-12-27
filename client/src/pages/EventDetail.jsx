@@ -9,8 +9,7 @@ import Announcements from '../components/Announcements';
 import ExportAttendees from '../components/ExportAttendees';
 import EventRating from '../components/EventRating';
 import { askConfirm } from '../components/ConfirmBox';
-import { Check, HelpCircle, X } from 'lucide-react';
-import { Send } from 'lucide-react';
+import { Check, HelpCircle, X, Send, MapPin, Calendar, User, Heart, Bookmark, Share2 } from 'lucide-react';
 
 export default function EventDetail() {
   const { id } = useParams();
@@ -94,11 +93,11 @@ export default function EventDetail() {
             <div style={styles.actions}>
               <button style={{ ...styles.actionBtn, color: liked ? '#e94560' : colors.subtext }}
                 onClick={handleLike}>
-                {liked ? '❤️' : '🤍'} {likeCount}
+                <Heart size={14} fill={liked ? '#e74c3c' : 'none'} />
               </button>
               <button style={{ ...styles.actionBtn, color: saved ? '#f39c12' : colors.subtext }}
                 onClick={handleSave}>
-                {saved ? '🔖' : '📌'} {saved ? 'Saved' : 'Save'}
+               <Bookmark size={14} fill={saved ? 'currentColor' : 'none'} /> {saved ? 'Saved' : 'Save'}
               </button>
               <button style={{ ...styles.actionBtn, color: colors.subtext }}
                 onClick={() => {
@@ -123,15 +122,15 @@ export default function EventDetail() {
   }
 }}>
                 
-                📤 Share
+                <Share2 size={14} /> Share
               </button>
             </div>
           </div>
 
           <h1 style={{ color: colors.text, margin: '1rem 0' }}>{event.title}</h1>
-          <p style={{ color: colors.subtext }}>📍 {event.location}</p>
-          <p style={{ color: colors.subtext }}>🗓 {new Date(event.start_time).toLocaleString()}</p>
-          <p style={{ color: colors.subtext }}>👤 Organized by <strong style={{ color: colors.text }}>{event.organizer_name}</strong></p>
+          <p style={{ color: colors.subtext }}><MapPin size={14} /> {event.location}</p>
+          <p style={{ color: colors.subtext }}><Calendar size={14} /> {new Date(event.start_time).toLocaleString()}</p>
+          <p style={{ color: colors.subtext }}><User size={14} /> Organized by <strong style={{ color: colors.text }}>{event.organizer_name}</strong></p>
           <p style={{ ...styles.description, color: colors.subtext }}>{event.description}</p>
 
           <div style={styles.rsvpButtons}>
@@ -144,7 +143,7 @@ export default function EventDetail() {
             <h3 style={{ color: colors.text }}>{rsvps.length} Attendees</h3>
             <ExportAttendees eventId={id} eventTitle={event.title} organizerId={event.organizer_id} />
           </div>
-          {rsvps.map(r => <p key={r.id} style={{ color: colors.subtext }}>👤 {r.name} — {r.status}</p>)}
+          {rsvps.map(r => <p key={r.id} style={{ color: colors.subtext }}><User size={14} /> {r.name} — {r.status}</p>)}
 
           {/* GALLERY */}
           <ImageGallery eventId={id} organizerId={event.organizer_id} />

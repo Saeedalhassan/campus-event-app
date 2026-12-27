@@ -205,3 +205,12 @@ const styles = {
   empty: { textAlign: 'center', padding: '3rem' },
   browseBtn: { background: '#2E7D32', color: '#fff', border: 'none', padding: '0.8rem 1.5rem', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold', marginTop: '1rem' }
 };
+
+// Compact dashboard
+Object.assign(styles.page, { padding: '1rem 0.75rem' });
+Object.assign(styles.header, { marginBottom: '0.8rem' });
+Object.assign(styles.tab, { padding: '0.4rem 0.8rem', fontSize: '0.8rem' });
+Object.assign(styles.createBtn, { padding: '0.45rem 0.9rem', fontSize: '0.8rem', borderRadius: '8px' });
+Object.assign(styles.eventRow, { padding: '0.65rem', marginBottom: '0.5rem', gap: '0.5rem', fontSize: '0.85rem' });
+[styles.viewBtn, styles.analyticsBtn, styles.deleteBtn].forEach(b =>
+  Object.assign(b, { padding: '0.3rem 0.65rem', fontSize: '0.75rem' }));
