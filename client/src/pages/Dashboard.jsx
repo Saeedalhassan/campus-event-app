@@ -52,7 +52,7 @@ export default function Dashboard() {
           <h2 style={{ color: colors.text }}>
             {user?.role === 'student' ? ' Student Dashboard' :
               user?.role === 'organizer' ? 'Organizer Dashboard' :
-                '<Shield size={14} />Admin Dashboard'}
+                'Admin Dashboard'}
           </h2>
           <p style={{ color: colors.subtext }}>
             Welcome back, <strong style={{ color: '#4CAF50' }}>{user?.name}</strong>
