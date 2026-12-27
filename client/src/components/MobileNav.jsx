@@ -1,243 +1,100 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Home, Calendar, Trophy, Info, LayoutDashboard, Users, PlusCircle, User, Shield, LogOut, LogIn, Menu, X, Sun, Moon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import NotificationBell from './NotificationBell';
 
+const GREEN = '#28a745';
+const LOGO = 'https://res.cloudinary.com/difjtbnve/image/upload/v1782196514/uds-logo_ewm8w2.jpg';
+
 export default function MobileNav() {
   const { user, logout } = useAuth();
-  const { darkMode, toggleTheme,} = useTheme();
+  const { darkMode, toggleTheme } = useTheme();
   const navigate = useNavigate();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);s
+
+  useEffect(() => setOpen(false), [pathname]);
 
   const handleLogout = () => {
     logout();
+    setOpen(false);
     navigate('/login');
-    setMenuOpen(false);
   };
+
+  const item = (to, Icon, label) => (
+    <Link to={to} onClick={() => setOpen(false)}
+      style={{ ...styles.item, background: pathname === to ? GREEN : 'transparent' }}>
+      <Icon size={18} /> {label}
+    </Link>
+  );
 
   return (
     <>
-      <nav style={{ ...styles.nav, background: '#0d1f0d' }}>
-        <Link to="/" style={styles.brand}>CampusEvents-UDS</Link>
-        <div style={styles.rightSide}>
-          {user && <NotificationBell />}
-          <button onClick={toggleTheme} style={styles.iconBtn}>
-            {darkMode ? '☀️' : '🌙'}
-          </button>
-          <button onClick={() => setMenuOpen(!menuOpen)} style={styles.iconBtn}>
-            {menuOpen ? '✕' : '☰'}
-          </button>
-        </div>
+      <nav style={styles.bar}>
+        <button style={styles.icon} onClick={() => setOpen(true)} aria-label="Open menu">
+          <Menu size={22} />
+        </button>
+        <Link to="/" style={styles.brand}>
+          <img src={LOGO} alt="UDS" style={styles.logo} />
+          CampusEvents UDS
+        </Link>
+        {user && <NotificationBell />}
+        <button style={styles.icon} onClick={toggleTheme} aria-label="Change theme">
+          {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+        </button>
       </nav>
 
-      {menuOpen && (
-        <>
-          <div style={styles.overlay} onClick={() => setMenuOpen(false)} />
-          <div style={{ ...styles.drawer, background: '#0d1f0d' }}>
-            <div style={styles.drawerHeader}>
-              {user ? (
-                <div style={styles.userInfo}>
-                  <img
-                    src={`https://ui-avatars.com/api/?name=${user.name}&background=e94560&color=fff`}
-                    alt={user.name} style={styles.userAvatar} />
-                  <div>
-                    <p style={styles.userName}>{user.name}</p>
-                    <p style={styles.userRole}>🎓 {user.role}</p>
-                  </div>
-                </div>
-              ) : (
-                <p style={styles.userName}>Welcome to CampusEvents</p>
-              )}
-            </div>
+      <div onClick={() => setOpen(false)}
+        style={{ ...styles.overlay, opacity: open ? 1 : 0, pointerEvents: open ? 'auto' : 'none' }} />
 
-            <div style={styles.menuItems}>
-              <Link to="/" style={styles.menuItem} onClick={() => setMenuOpen(false)}>
-                <span style={styles.menuIcon}>🏠</span>
-                <span>Home</span>
-              </Link>
-              <Link to="/calendar" style={styles.menuItem} onClick={() => setMenuOpen(false)}>
-                <span style={styles.menuIcon}>📅</span>
-                <span>Calendar</span>
-              </Link>
-              <Link to="/leaderboard" style={styles.menuItem} onClick={() => setMenuOpen(false)}>
-                <span style={styles.menuIcon}>🏆</span>
-                <span>Leaderboard</span>
-              </Link>
-              <Link to="/about" style={styles.menuItem} onClick={() => setMenuOpen(false)}>
-                <span style={styles.menuIcon}>ℹ️</span>
-                <span>About</span>
-              </Link>
+      <aside style={{ ...styles.drawer, transform: open ? 'translateX(0)' : 'translateX(-100%)', visibility: open ? 'visible' : 'hidden' }}>
+        <div style={styles.header}>
+          <img src={LOGO} alt="UDS" style={styles.logo} />
+          <span style={{ flex: 1 }}>CampusEvents UDS</span>
+          <button style={styles.icon} onClick={() => setOpen(false)} aria-label="Close menu">
+            <X size={20} />
+          </button>
+        </div>
 
-              {user ? (
-                <>
-                  <div style={styles.divider} />
-                  <Link to="/dashboard" style={styles.menuItem} onClick={() => setMenuOpen(false)}>
-                    <span style={styles.menuIcon}>📊</span>
-                    <span>Dashboard</span>
-                  </Link>
-                  <Link to="/unions" style={styles.menuItem} onClick={() => setMenuOpen(false)}>
-                    <span style={styles.menuIcon}>🤝</span>
-                    <span>Unions</span>
-                  </Link>
-                  {user.role !== 'student' && (
-                  <Link to="/create-event" style={styles.menuItem} onClick={() => setMenuOpen(false)}>
-                    <span style={styles.menuIcon}>➕</span>
-                    <span>Create Event</span>
-                  </Link>
-                 )}
-                  <Link to={`/profile/${user.id}`} style={styles.menuItem} onClick={() => setMenuOpen(false)}>
-                    <span style={styles.menuIcon}>👤</span>
-                    <span>My Profile</span>
-                  </Link>
-                  {user.role === 'admin' && (
-                    <Link to="/admin" style={{ ...styles.menuItem, color: '#e94560' }} onClick={() => setMenuOpen(false)}>
-                      <span style={styles.menuIcon}>🛡️</span>
-                      <span>Admin Panel</span>
-                    </Link>
-                  )}
-                  <div style={styles.divider} />
-                  <button onClick={handleLogout} style={styles.logoutBtn}>
-                    <span style={styles.menuIcon}>🚪</span>
-                    <span>Logout</span>
-                  </button>
-                </>
-              ) : (
-                <>
-                  <div style={styles.divider} />
-                  <Link to="/login" style={styles.loginBtn} onClick={() => setMenuOpen(false)}>
-                    🔑 Login / Register
-                  </Link>
-                </>
-              )}
-            </div>
-          </div>
-        </>
-      )}
+        {user && <div style={styles.name}>{user.name}<br /><small style={{ color: '#9ccc9c' }}>{user.role}</small></div>}
+
+        <p style={styles.group}>MAIN</p>
+        {item('/', Home, 'Home')}
+        {item('/calendar', Calendar, 'Calendar')}
+        {item('/leaderboard', Trophy, 'Leaderboard')}
+        {item('/about', Info, 'About')}
+
+        {user ? (
+          <>
+            <p style={styles.group}>MY ACCOUNT</p>
+            {item('/dashboard', LayoutDashboard, 'Dashboard')}
+            {item('/unions', Users, 'Unions')}
+            {user.role !== 'student' && item('/create-event', PlusCircle, 'Create Event')}
+            {item(`/profile/${user.id}`, User, 'My Profile')}
+            {user.role === 'admin' && item('/admin', Shield, 'Admin Panel')}
+            <button style={styles.item} onClick={handleLogout}>
+              <LogOut size={18} /> Logout
+            </button>
+          </>
+        ) : (
+          item('/login', LogIn, 'Login / Register')
+        )}
+      </aside>
     </>
   );
 }
 
 const styles = {
-  nav: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '1rem 1.5rem',
-    position: 'sticky',
-    top: 0,
-    zIndex: 1000,
-    boxShadow: '0 2px 10px rgba(0,0,0,0.3)'
-  },
-  brand: {
-    color: '#e94560',
-    fontSize: '1.1rem',
-    fontWeight: 'bold',
-    textDecoration: 'none'
-  },
-  rightSide: {
-    display: 'flex',
-    gap: '0.5rem',
-    alignItems: 'center'
-  },
-  iconBtn: {
-    background: 'rgba(255,255,255,0.1)',
-    color: '#fff',
-    border: 'none',
-    padding: '0.5rem 0.7rem',
-    borderRadius: '8px',
-    cursor: 'pointer',
-    fontSize: '1.1rem'
-  },
-  overlay: {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    background: 'rgba(0,0,0,0.5)',
-    zIndex: 1001
-  },
-  drawer: {
-    position: 'fixed',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    width: '280px',
-    zIndex: 1002,
-    overflowY: 'auto',
-    boxShadow: '-4px 0 20px rgba(0,0,0,0.3)'
-  },
-  drawerHeader: {
-    padding: '2rem 1.5rem 1rem',
-    borderBottom: '1px solid rgba(255,255,255,0.1)'
-  },
-  userInfo: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '1rem'
-  },
-  userAvatar: {
-    width: '50px',
-    height: '50px',
-    borderRadius: '50%',
-    border: '2px solid #e94560'
-  },
-  userName: {
-    color: '#fff',
-    fontWeight: 'bold',
-    margin: 0,
-    fontSize: '1rem'
-  },
-  userRole: {
-    color: '#e94560',
-    margin: 0,
-    fontSize: '0.8rem'
-  },
-  menuItems: {
-    padding: '1rem 0'
-  },
-  menuItem: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '1rem',
-    padding: '0.9rem 1.5rem',
-    color: '#fff',
-    textDecoration: 'none',
-    fontSize: '1rem',
-    transition: 'background 0.2s'
-  },
-  menuIcon: {
-    fontSize: '1.2rem',
-    width: '25px'
-  },
-  divider: {
-    height: '1px',
-    background: 'rgba(255,255,255,0.1)',
-    margin: '0.5rem 0'
-  },
-  logoutBtn: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '1rem',
-    padding: '0.9rem 1.5rem',
-    color: '#e94560',
-    background: 'none',
-    border: 'none',
-    fontSize: '1rem',
-    cursor: 'pointer',
-    width: '100%'
-  },
-  loginBtn: {
-    display: 'block',
-    margin: '1rem',
-    padding: '0.9rem',
-    background: '#e94560',
-    color: '#fff',
-    textDecoration: 'none',
-    borderRadius: '10px',
-    textAlign: 'center',
-    fontWeight: 'bold',
-    fontSize: '1rem'
-  }
+  bar: { position: 'sticky', top: 0, zIndex: 1000, display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.5rem 0.75rem', background: GREEN, color: '#fff' },
+  brand: { flex: 1, display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#fff', textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem' },
+  logo: { width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' },
+  icon: { background: 'transparent', border: 'none', color: '#fff', padding: '0.35rem', cursor: 'pointer', display: 'flex' },
+  overlay: { position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1001, transition: 'opacity 0.3s ease' },
+  drawer: { position: 'fixed', top: 0, bottom: 0, left: 0, width: 260, maxWidth: '80%', overflowY: 'auto', background: '#343a40', color: '#fff', zIndex: 1002, transition: 'transform 0.3s ease, visibility 0.3s' },
+  header: { display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.6rem 0.75rem', background: GREEN, fontWeight: 600, fontSize: '0.95rem' },
+  name: { padding: '0.8rem 1rem', borderBottom: '1px solid #4b545c', fontSize: '0.9rem' },
+  group: { padding: '0.8rem 1rem 0.3rem', color: '#8a939b', fontSize: '0.7rem', letterSpacing: 1 },
+  item: { display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%', padding: '0.65rem 1rem', color: '#fff', textDecoration: 'none', border: 'none', background: 'transparent', cursor: 'pointer', fontSize: '0.9rem', textAlign: 'left' }
 };
