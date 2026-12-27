@@ -13,7 +13,7 @@ export default function MobileNav() {
   const { darkMode, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const [open, setOpen] = useState(false);s
+  const [open, setOpen] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
 
