@@ -34,7 +34,7 @@ export default function EventDetail() {
         setLikeCount(res.data.likeCount);
       });
     }
-  }, [id, user]);
+  }, [id, user, setLikeCount]);
 
   const handleRsvp = async (status) => {
     if (!user) return toast.error('Please login first');
