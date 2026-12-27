@@ -3,9 +3,13 @@ import { createContext, useContext, useState } from 'react';
 const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
-  const [darkMode, setDarkMode] = useState(true);
+ 
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('theme') === 'dark');
 
-  const toggleTheme = () => setDarkMode(!darkMode);
+const toggleTheme = () => {
+  localStorage.setItem('theme', darkMode ? 'light' : 'dark');
+  setDarkMode(!darkMode);
+};
 
   const theme = {
     darkMode,

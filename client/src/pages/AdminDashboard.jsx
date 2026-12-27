@@ -173,7 +173,7 @@ const handleDeleteEvent = (id) => askConfirm({
               { label: 'Total Comments', value: stats.totalComments, icon: <MessageCircle />, color: '#1abc9c' }
             ].map(s => (
               <div key={s.label} style={{ ...styles.statCard, background: colors.card }}>
-                <span style={{ fontSize: '1.3rem' }}>{s.icon}</span>
+                <span style={{ color: colors.text }}>{s.icon}</span>
                 <strong style={{ color: s.color, fontSize: '1.3rem' }}>{s.value || 0}</strong>
                 <span style={{ color: colors.subtext, fontSize: '0.85rem' }}>{s.label}</span>
               </div>

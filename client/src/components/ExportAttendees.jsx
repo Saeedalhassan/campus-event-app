@@ -1,6 +1,6 @@
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
-import { getAttendees } from '../services/api';
+import API from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
 
@@ -9,31 +9,27 @@ export default function ExportAttendees({ eventId, eventTitle, organizerId }) {
 
   const handleExport = async () => {
     try {
-      const res = await getAttendees(eventId);
+      const res = await API.get(`/attendees/${eventId}`);
       const attendees = res.data;
 
       if (attendees.length === 0) {
         return toast.error('No attendees to export');
       }
 
-      const data = attendees.map((a, index) => ({
-        'No.': index + 1,
-        'Name': a.name,
-        'Email': a.email,
-        'Status': a.status,
-        'RSVP Date': new Date(a.created_at).toLocaleDateString()
-      }));
+     const data = attendees.map((a, i) => ({
+  'No.': i + 1,
+  'Full Name': a.name,
+  'Index Number': a.index_number || '',
+  'Faculty': a.faculty || '',
+  'Department': a.department || '',
+  'Level': a.level || '',
+  'Status': a.status
+}));
 
       const worksheet = XLSX.utils.json_to_sheet(data);
       const workbook = XLSX.utils.book_new();
 
-      worksheet['!cols'] = [
-        { wch: 5 },
-        { wch: 25 },
-        { wch: 35 },
-        { wch: 12 },
-        { wch: 15 }
-      ];
+      worksheet['!cols'] = [5, 30, 18, 45, 45, 8, 10].map(wch => ({ wch }));
 
       XLSX.utils.book_append_sheet(workbook, worksheet, 'Attendees');
 
@@ -47,7 +43,7 @@ export default function ExportAttendees({ eventId, eventTitle, organizerId }) {
     }
   };
 
-  if (!user || user.id !== organizerId) return null;
+  if (!user || (user.id !== organizerId && user.role !== 'admin')) return null;
 
   return (
     <button style={styles.btn} onClick={handleExport}>
