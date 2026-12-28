@@ -73,7 +73,7 @@ export default function NotificationBell() {
       {open && (
         <div style={{ ...styles.dropdown, background: colors.card }}>
           <div style={styles.header}>
-            <strong style={{ color: colors.text }}>🔔 Notifications</strong>
+            <strong style={{ color: colors.text }}>Notifications</strong>
             {unreadCount > 0 && (
               <button style={styles.markAllBtn} onClick={handleMarkAllRead}>
                 Mark all read
@@ -83,7 +83,7 @@ export default function NotificationBell() {
 
           {notifications.length === 0 ? (
             <div style={styles.empty}>
-              <p style={{ fontSize: '2rem' }}>🔕</p>
+              <p style={{ fontSize: '2rem' }}></p>
               <p style={{ color: colors.subtext }}>No notifications yet</p>
             </div>
           ) : (
@@ -126,7 +126,7 @@ const styles = {
   },
   badge: {
     position: 'absolute', top: '-8px', right: '-8px',
-    background: '#e94560', color: '#fff', borderRadius: '50%',
+    background: '#28a745', color: '#fff', borderRadius: '50%',
     width: '18px', height: '18px', fontSize: '0.7rem',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     fontWeight: 'bold'
@@ -142,7 +142,7 @@ const styles = {
     padding: '1rem', borderBottom: '1px solid rgba(0,0,0,0.1)'
   },
   markAllBtn: {
-    background: 'none', border: 'none', color: '#e94560',
+    background: 'none', border: 'none', color: '#28a745',
     cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold'
   },
   list: { maxHeight: '400px', overflowY: 'auto' },
@@ -150,7 +150,7 @@ const styles = {
   itemContent: { display: 'flex', alignItems: 'flex-start', gap: '0.5rem' },
   dot: {
     width: '8px', height: '8px', borderRadius: '50%',
-    background: '#e94560', marginTop: '5px', flexShrink: 0
+    background: '#28a745', marginTop: '5px', flexShrink: 0
   },
   message: { fontSize: '0.85rem', margin: 0, lineHeight: '1.4' },
   time: { fontSize: '0.75rem', margin: '0.2rem 0 0' },

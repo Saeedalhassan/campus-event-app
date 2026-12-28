@@ -36,7 +36,7 @@ export default function CalendarView() {
       Academic: '#f39c12',
       Social: '#1abc9c'
     };
-    const color = categoryColors[event.resource.category] || '#e94560';
+    const color = categoryColors[event.resource.category] || '#28a745';
     return {
       style: {
         background: color,
@@ -52,7 +52,7 @@ export default function CalendarView() {
     <div style={{ ...styles.page, background: colors.background }}>
       <div style={styles.container}>
         <div style={styles.header}>
-          <h2 style={{ color: colors.text }}>📅 Events Calendar</h2>
+          <h2 style={{ color: colors.text }}>Events Calendar</h2>
           <p style={{ color: colors.subtext }}>View all campus events in calendar format</p>
         </div>
 
@@ -101,12 +101,12 @@ export default function CalendarView() {
               <div style={styles.popupContent}>
                 <span style={styles.category}>{selectedEvent.resource.category}</span>
                 <h3 style={{ color: colors.text, margin: '0.5rem 0' }}>{selectedEvent.title}</h3>
-                <p style={{ color: colors.subtext }}>📍 {selectedEvent.resource.location}</p>
+                <p style={{ color: colors.subtext }}>{selectedEvent.resource.location}</p>
                 <p style={{ color: colors.subtext }}>
-                  🗓 {moment(selectedEvent.start).format('MMMM Do YYYY, h:mm a')}
+                  {moment(selectedEvent.start).format('MMMM Do YYYY, h:mm a')}
                 </p>
                 <p style={{ color: colors.subtext }}>
-                  👤 By {selectedEvent.resource.organizer_name}
+                  By {selectedEvent.resource.organizer_name}
                 </p>
                 <button style={styles.viewBtn}
                   onClick={() => navigate(`/events/${selectedEvent.id}`)}>
@@ -134,6 +134,6 @@ const styles = {
   closeBtn: { position: 'absolute', top: '10px', right: '10px', background: 'rgba(0,0,0,0.5)', border: 'none', color: '#fff', borderRadius: '50%', width: '30px', height: '30px', cursor: 'pointer', zIndex: 1 },
   popupImg: { width: '100%', height: '150px', objectFit: 'cover' },
   popupContent: { padding: '1rem' },
-  category: { background: '#e94560', color: '#fff', padding: '3px 8px', borderRadius: '20px', fontSize: '0.75rem' },
-  viewBtn: { marginTop: '1rem', padding: '0.7rem 1.5rem', background: '#e94560', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', width: '100%' }
+  category: { background: '#28a745', color: '#fff', padding: '3px 8px', borderRadius: '20px', fontSize: '0.75rem' },
+  viewBtn: { marginTop: '1rem', padding: '0.7rem 1.5rem', background: '#28a745', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', width: '100%' }
 };

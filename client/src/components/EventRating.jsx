@@ -73,7 +73,7 @@ export default function EventRating({ eventId }) {
 
   return (
     <div style={{ ...styles.container, borderColor: colors.border }}>
-      <h3 style={{ color: colors.text, marginBottom: '1rem' }}>⭐ Ratings & Reviews</h3>
+      <h3 style={{ color: colors.text, marginBottom: '1rem' }}>Ratings & Reviews</h3>
 
       {/* AVERAGE RATING */}
       <div style={{ ...styles.averageSection, background: colors.background }}>
@@ -89,7 +89,7 @@ export default function EventRating({ eventId }) {
         <div style={{ marginBottom: '1.5rem' }}>
           {!showForm ? (
             <button style={styles.rateBtn} onClick={() => setShowForm(true)}>
-              {hasRated ? '✏️ Update Your Rating' : '⭐ Rate This Event'}
+              {hasRated ? 'Update Your Rating' : 'Rate This Event'}
             </button>
           ) : (
             <div style={{ ...styles.ratingForm, background: colors.background }}>

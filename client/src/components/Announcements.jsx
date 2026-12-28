@@ -46,7 +46,7 @@ export default function Announcements({ eventId, organizerId }) {
   return (
     <div style={{ ...styles.container, borderColor: colors.border }}>
       <div style={styles.header}>
-        <h3 style={{ color: colors.text }}>📢 Announcements ({announcements.length})</h3>
+        <h3 style={{ color: colors.text }}>Announcements ({announcements.length})</h3>
         {isOrganizer && (
           <button style={styles.addBtn} onClick={() => setShowForm(!showForm)}>
             {showForm ? 'Cancel' : '+ New Announcement'}
@@ -57,7 +57,7 @@ export default function Announcements({ eventId, organizerId }) {
       {isOrganizer && showForm && (
         <div style={{ ...styles.form, background: colors.background }}>
           <p style={{ color: colors.subtext, fontSize: '0.85rem', marginBottom: '0.5rem' }}>
-            📣 This will notify all attendees who RSVPed as "Going"
+            This will notify all attendees who RSVPed as "Going"
           </p>
           <textarea
             placeholder="Write your announcement..."
@@ -66,7 +66,7 @@ export default function Announcements({ eventId, organizerId }) {
             onChange={e => setMessage(e.target.value)}
           />
           <button style={styles.sendBtn} onClick={handleAdd}>
-            📢 Send to All Attendees
+            Send to All Attendees
           </button>
         </div>
       )}
@@ -79,7 +79,7 @@ export default function Announcements({ eventId, organizerId }) {
         announcements.map(a => (
           <div key={a.id} style={{ ...styles.announcement, background: colors.background }}>
             <div style={styles.announcementHeader}>
-              <div style={styles.announcementIcon}>📢</div>
+              <div style={styles.announcementIcon}></div>
               <div style={{ flex: 1 }}>
                 <strong style={{ color: colors.text }}>{a.organizer_name}</strong>
                 <p style={{ color: colors.subtext, fontSize: '0.75rem', margin: 0 }}>
@@ -87,7 +87,7 @@ export default function Announcements({ eventId, organizerId }) {
                 </p>
               </div>
               {isOrganizer && (
-                <button style={styles.deleteBtn} onClick={() => handleDelete(a.id)}>🗑</button>
+                <button style={styles.deleteBtn} onClick={() => handleDelete(a.id)}>Delete</button>
               )}
             </div>
             <p style={{ color: colors.text, margin: '0.5rem 0 0', lineHeight: '1.5' }}>{a.message}</p>
@@ -101,11 +101,11 @@ export default function Announcements({ eventId, organizerId }) {
 const styles = {
   container: { marginTop: '2rem', paddingTop: '1.5rem', borderTop: '2px solid' },
   header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' },
-  addBtn: { padding: '0.5rem 1rem', background: '#e94560', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.85rem' },
+  addBtn: { padding: '0.5rem 1rem', background: '#28a745', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.85rem' },
   form: { padding: '1rem', borderRadius: '10px', marginBottom: '1rem' },
   input: { width: '100%', padding: '0.8rem', borderRadius: '8px', border: '1px solid', fontSize: '0.95rem', boxSizing: 'border-box', height: '100px', resize: 'vertical', marginBottom: '0.5rem' },
-  sendBtn: { padding: '0.7rem 1.5rem', background: '#e94560', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' },
-  announcement: { padding: '1rem', borderRadius: '10px', marginBottom: '0.8rem', borderLeft: '4px solid #e94560' },
+  sendBtn: { padding: '0.7rem 1.5rem', background: '#28a745', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' },
+  announcement: { padding: '1rem', borderRadius: '10px', marginBottom: '0.8rem', borderLeft: '4px solid #28a745' },
   announcementHeader: { display: 'flex', alignItems: 'center', gap: '0.5rem' },
   announcementIcon: { fontSize: '1.5rem' },
   deleteBtn: { background: 'none', border: 'none', cursor: 'pointer', fontSize: '1rem' }

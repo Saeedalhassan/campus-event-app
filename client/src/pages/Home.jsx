@@ -89,30 +89,30 @@ export default function Home() {
         {/* ADVANCED FILTERS */}
         {showFilters && (
           <div style={{ ...styles.filtersPanel, background: colors.card }}>
-            <h4 style={{ color: colors.text, marginBottom: '1rem' }}>🔍 Advanced Filters</h4>
+            <h4 style={{ color: colors.text, marginBottom: '1rem' }}>Advanced Filters</h4>
             <div style={styles.filtersGrid}>
               <div>
-                <label style={{ color: colors.subtext, fontSize: '0.85rem' }}>📍 Location</label>
+                <label style={{ color: colors.subtext, fontSize: '0.85rem' }}>Location</label>
                 <input placeholder="Filter by location..."
                   style={{ ...styles.filterInput, background: colors.input, color: colors.text, borderColor: colors.border }}
                   value={location} onChange={e => setLocation(e.target.value)} />
               </div>
               <div>
-                <label style={{ color: colors.subtext, fontSize: '0.85rem' }}>📅 From Date</label>
+                <label style={{ color: colors.subtext, fontSize: '0.85rem' }}>From Date</label>
                 <input type="date"
                   style={{ ...styles.filterInput, background: colors.input, color: colors.text, borderColor: colors.border }}
                   value={dateFrom} onChange={e => setDateFrom(e.target.value)} />
               </div>
               <div>
-                <label style={{ color: colors.subtext, fontSize: '0.85rem' }}>📅 To Date</label>
+                <label style={{ color: colors.subtext, fontSize: '0.85rem' }}>To Date</label>
                 <input type="date"
                   style={{ ...styles.filterInput, background: colors.input, color: colors.text, borderColor: colors.border }}
                   value={dateTo} onChange={e => setDateTo(e.target.value)} />
               </div>
             </div>
             <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem' }}>
-              <button style={styles.applyBtn} onClick={handleSearch}>✅ Apply Filters</button>
-              <button style={styles.clearBtn} onClick={handleClear}>🗑 Clear All</button>
+              <button style={styles.applyBtn} onClick={handleSearch}>Apply Filters</button>
+              <button style={styles.clearBtn} onClick={handleClear}>Clear All</button>
             </div>
           </div>
         )}
@@ -143,12 +143,12 @@ export default function Home() {
         {/* EVENTS GRID */}
         {loading ? (
           <div style={styles.loading}>
-            <p style={{ fontSize: '3rem' }}>⏳</p>
+            <p style={{ fontSize: '3rem' }}></p>
             <p style={{ color: colors.subtext }}>Loading events...</p>
           </div>
         ) : events.length === 0 ? (
           <div style={styles.empty}>
-            <p style={{ fontSize: '3rem' }}>📭</p>
+            <p style={{ fontSize: '3rem' }}></p>
             <h3 style={{ color: colors.text }}>No events found</h3>
             <p style={{ color: colors.subtext }}>Try different filters</p>
             <button style={styles.clearBtn} onClick={handleClear}>Clear Filters</button>

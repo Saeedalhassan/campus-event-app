@@ -37,7 +37,7 @@ const startReminderJob = () => {
     }
   });
 
-  console.log('Email reminder job started ✅');
+  console.log('Email reminder job started ');
 };
 
 module.exports = { startReminderJob };

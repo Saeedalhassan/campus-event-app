@@ -27,7 +27,7 @@ router.post('/:eventId', auth, async (req, res) => {
       if (event && event.organizer_id !== req.user.id) {
         await createNotification(
           event.organizer_id,
-          `✅ ${userName} is attending your event "${event.title}"`,
+          `${userName} is attending your event "${event.title}"`,
           `/events/${req.params.eventId}`
         );
       }

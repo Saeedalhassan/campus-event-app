@@ -28,7 +28,7 @@ export default function ResetPassword() {
   return (
     <div style={{ ...styles.page, background: colors.background }}>
       <div style={{ ...styles.card, background: colors.card }}>
-        <div style={styles.icon}>🔐</div>
+        <div style={styles.icon}></div>
         <h2 style={{ color: colors.text, marginBottom: '0.5rem' }}>Reset Password</h2>
         <p style={{ color: colors.subtext, marginBottom: '1.5rem' }}>Enter your new password</p>
 
@@ -47,7 +47,7 @@ export default function ResetPassword() {
           onChange={e => setConfirm(e.target.value)}
         />
         <button style={styles.btn} onClick={handleSubmit}>
-          ✅ Reset Password
+          Reset Password
         </button>
       </div>
     </div>
@@ -59,5 +59,5 @@ const styles = {
   card: { padding: '2rem', borderRadius: '15px', textAlign: 'center', boxShadow: '0 4px 20px rgba(0,0,0,0.1)', maxWidth: '400px', width: '100%' },
   icon: { fontSize: '3rem', marginBottom: '1rem' },
   input: { width: '100%', padding: '0.9rem', borderRadius: '8px', border: '1px solid', fontSize: '1rem', boxSizing: 'border-box', marginBottom: '1rem' },
-  btn: { width: '100%', padding: '0.9rem', background: '#e94560', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '1rem', cursor: 'pointer', fontWeight: 'bold' }
+  btn: { width: '100%', padding: '0.9rem', background: '#28a745', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '1rem', cursor: 'pointer', fontWeight: 'bold' }
 };

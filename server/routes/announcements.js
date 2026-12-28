@@ -49,7 +49,7 @@ router.post('/:eventId', auth, async (req, res) => {
     for (const attendee of attendees.rows) {
       await createNotification(
         attendee.id,
-        `📢 New announcement for "${eventResult.rows[0].title}": ${message.substring(0, 50)}...`,
+        `New announcement for "${eventResult.rows[0].title}": ${message.substring(0, 50)}...`,
         `/events/${req.params.eventId}`
       );
     }

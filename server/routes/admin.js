@@ -110,7 +110,7 @@ router.put('/events/:id/approve', auth, adminOnly, async (req, res) => {
     if (event.organizer_id) {
       await createNotification(
         event.organizer_id,
-        `✅ Your event "${event.title}" has been approved and is now live!`,
+        `Your event "${event.title}" has been approved and is now live!`,
         `/events/${event.id}`
       );
     }
@@ -145,7 +145,7 @@ router.put('/students/:id/verify', auth, adminOnly, async (req, res) => {
     );
     await createNotification(
       req.params.id,
-      '✅ Your account has been verified. You can now RSVP, comment and rate events.',
+      'Your account has been verified. You can now RSVP, comment and rate events.',
       '/'
     );
     res.json({ message: 'Student verified' });
@@ -164,7 +164,7 @@ router.put('/students/:id/reject', auth, adminOnly, async (req, res) => {
     );
     await createNotification(
       req.params.id,
-      `❌ Your verification was rejected. Reason: ${reason}`,
+      `Your verification was rejected. Reason: ${reason}`,
       '/complete-profile'
     );
     res.json({ message: 'Student rejected' });
@@ -207,7 +207,7 @@ router.put('/events/:id/approve', auth, adminOnly, async (req, res) => {
     if (event.organizer_id) {
       await createNotification(
         event.organizer_id,
-        `✅ Your event "${event.title}" has been approved and is now live!`,
+        `Your event "${event.title}" has been approved and is now live!`,
         `/events/${event.id}`
       );
     }
@@ -218,7 +218,7 @@ router.put('/events/:id/approve', auth, adminOnly, async (req, res) => {
       if (uid !== event.organizer_id) {
         await createNotification(
           uid,
-          `📅 New event: "${event.title}"`,
+          `New event: "${event.title}"`,
           `/events/${event.id}`
         );
       }
@@ -248,7 +248,7 @@ router.put('/organizers/:requestId/reject', auth, adminOnly, async (req, res) =>
     );
     await createNotification(
       request.user_id,
-      `❌ Your organizer request was rejected. Reason: ${reason}`,
+      `Your organizer request was rejected. Reason: ${reason}`,
       '/'
     );
     res.json({ message: 'Organizer rejected' });
@@ -273,7 +273,7 @@ router.put('/organizers/:requestId/approve', auth, adminOnly, async (req, res) =
     );
     await createNotification(
       request.user_id,
-      `✅ You are now an approved organizer for ${request.body_value}. You can create events.`,
+      `You are now an approved organizer for ${request.body_value}. You can create events.`,
       '/dashboard'
     );
     res.json({ message: 'Organizer approved' });
@@ -297,7 +297,7 @@ router.put('/events/:id/reject', auth, adminOnly, async (req, res) => {
     if (event.organizer_id) {
       await createNotification(
         event.organizer_id,
-        `❌ Your event "${event.title}" was rejected. Reason: ${reason}`,
+        `Your event "${event.title}" was rejected. Reason: ${reason}`,
         '/dashboard'
       );
     }

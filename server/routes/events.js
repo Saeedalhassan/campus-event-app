@@ -131,7 +131,7 @@ router.post('/', auth, async (req, res) => {
       const ids = await getAudienceUserIds(type, value);
       for (const uid of ids) {
         if (uid !== req.user.id) {
-          await createNotification(uid, `📅 New event: "${title}"`, `/events/${result.rows[0].id}`);
+          await createNotification(uid, `New event: "${title}"`, `/events/${result.rows[0].id}`);
         }
       }
     }

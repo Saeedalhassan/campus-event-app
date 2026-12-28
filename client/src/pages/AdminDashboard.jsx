@@ -125,9 +125,9 @@ const handleDeleteEvent = (id) => askConfirm({
 });
 
   const getStatusBadge = (status) => {
-    if (status === 'approved') return { label: '✅ Approved', color: '#2E7D32' };
-    if (status === 'pending') return { label: '⏳ Pending', color: '#f39c12' };
-    if (status === 'rejected') return { label: '❌ Rejected', color: '#e74c3c' };
+    if (status === 'approved') return { label: 'Approved', color: '#2E7D32' };
+    if (status === 'pending') return { label: 'Pending', color: '#f39c12' };
+    if (status === 'rejected') return { label: 'Rejected', color: '#e74c3c' };
     return { label: status, color: '#999' };
   };
 
@@ -135,7 +135,7 @@ const handleDeleteEvent = (id) => askConfirm({
     <div style={{ ...styles.page, background: colors.background }}>
       <div style={styles.container}>
         <div style={styles.header}>
-          <h2 style={{ color: colors.text }}>🛡️ Admin Dashboard</h2>
+          <h2 style={{ color: colors.text }}>Admin Dashboard</h2>
           <p style={{ color: colors.subtext }}>Manage CampusEvents UDS</p>
         </div>
 
@@ -209,10 +209,10 @@ const handleDeleteEvent = (id) => askConfirm({
                       </span>
                     </div>
                     <p style={{ color: colors.subtext, margin: '0.2rem 0', fontSize: '0.85rem' }}>
-                      By {ev.organizer_name} — 📍 {ev.location}
+                      By {ev.organizer_name} — {ev.location}
                     </p>
                     <p style={{ color: colors.subtext, margin: 0, fontSize: '0.85rem' }}>
-                      🗓 {new Date(ev.start_time).toLocaleDateString()}
+                      {new Date(ev.start_time).toLocaleDateString()}
                     </p>
                     {ev.status === 'rejected' && ev.rejection_reason && (
                       <p style={{ color: '#e74c3c', margin: '0.3rem 0 0', fontSize: '0.8rem' }}>
@@ -226,11 +226,11 @@ const handleDeleteEvent = (id) => askConfirm({
                       <>
                         <button style={styles.approveBtn}
                           onClick={() => handleApprove(ev.id)}>
-                          ✅ Approve
+                          Approve
                         </button>
                         <button style={styles.rejectBtn}
                           onClick={() => handleReject(ev.id)}>
-                          ❌ Reject
+                          Reject
                         </button>
                       </>
                     )}
@@ -242,7 +242,7 @@ const handleDeleteEvent = (id) => askConfirm({
                     )}
                     <button style={styles.deleteBtn}
                       onClick={() => handleDeleteEvent(ev.id)}>
-                      🗑
+                      Delete
                     </button>
                   </div>
 
@@ -314,7 +314,7 @@ const handleDeleteEvent = (id) => askConfirm({
                   </select>
                   <button style={styles.deleteBtn}
                     onClick={() => handleDeleteUser(u.id)}>
-                    🗑 Delete
+                    Delete
                   </button>
                 </div>
               </div>

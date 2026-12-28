@@ -103,7 +103,7 @@ export default function Dashboard() {
                   <div>
                     <strong style={{ color: colors.text }}>{e.title}</strong>
                     <p style={{ color: colors.subtext, margin: '0.2rem 0 0', fontSize: '0.85rem' }}>
-                      <MapPin size={14} /> {e.location} — 🗓 {new Date(e.start_time).toLocaleDateString()}
+                      <MapPin size={14} /> {e.location} — {new Date(e.start_time).toLocaleDateString()}
                     </p>
                   </div>
                   <button style={styles.viewBtn} onClick={() => navigate(`/events/${e.id}`)}>
@@ -139,7 +139,7 @@ export default function Dashboard() {
                         </span>
                       </div>
                       <p style={{ color: colors.subtext, margin: '0.2rem 0 0', fontSize: '0.85rem' }}>
-                        <MapPin size={14} /> {e.location} — 🗓 {new Date(e.start_time).toLocaleDateString()}
+                        <MapPin size={14} /> {e.location} — {new Date(e.start_time).toLocaleDateString()}
                       </p>
                       {e.status === 'rejected' && e.rejection_reason && (
                         <p style={{ color: '#e74c3c', margin: '0.3rem 0 0', fontSize: '0.85rem' }}>
@@ -176,7 +176,7 @@ export default function Dashboard() {
                   <div>
                     <strong style={{ color: colors.text }}>{e.title}</strong>
                     <p style={{ color: colors.subtext, margin: '0.2rem 0 0', fontSize: '0.85rem' }}>
-                      <MapPin size={14} /> {e.location} — 🗓 {new Date(e.start_time).toLocaleDateString()}
+                      <MapPin size={14} /> {e.location} — {new Date(e.start_time).toLocaleDateString()}
                     </p>
                   </div>
                   <button style={styles.viewBtn} onClick={() => navigate(`/events/${e.id}`)}>View</button>

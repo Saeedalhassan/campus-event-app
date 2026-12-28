@@ -17,7 +17,7 @@ export default function About() {
               alt="UDS Logo" style={styles.heroLogo} />
             <h1 style={styles.heroTitle}>About CampusEvents UDS</h1>
             <p style={styles.heroSubtitle}>
-              The official campus events platform for the University for Development Studies
+              A campus events platform for the University for Development Studies
             </p>
             <p style={styles.motto}>"Knowledge for Service"</p>
           </div>
@@ -37,14 +37,14 @@ export default function About() {
           </p>
           <div style={styles.featuresGrid}>
             {[
-              { icon: '📅', text: 'Discover Events' },
-              { icon: '🎟️', text: 'RSVP System' },
-              { icon: '📢', text: 'Announcements' },
-              { icon: '💬', text: 'Comments' },
-              { icon: '🔔', text: 'Notifications' },
-              { icon: '📊', text: 'Analytics' },
-              { icon: '🏆', text: 'Leaderboard' },
-              { icon: '📱', text: 'Mobile Friendly' }
+              { icon: '', text: 'Discover Events' },
+              { icon: '', text: 'RSVP System' },
+              { icon: '', text: 'Announcements' },
+              { icon: '', text: 'Comments' },
+              { icon: '', text: 'Notifications' },
+              { icon: '', text: 'Analytics' },
+              { icon: '', text: 'Leaderboard' },
+              { icon: '', text: 'Mobile Friendly' }
             ].map(f => (
               <div key={f.text} style={{ ...styles.featureItem, background: colors.background }}>
                 <span style={{ fontSize: '1.5rem' }}>{f.icon}</span>
@@ -74,10 +74,10 @@ export default function About() {
                 Full Stack Developer
               </p>
               <p style={{ color: colors.subtext, margin: '0 0 0.3rem' }}>
-                🎓 University for Development Studies
+                University for Development Studies
               </p>
               <p style={{ color: colors.subtext, margin: '0 0 0.3rem' }}>
-                💻 Computer Science Student
+                Computer Science Student
               </p>
               <p style={{ color: colors.subtext, margin: '0 0 1rem', lineHeight: '1.6' }}>
                 A passionate Computer Science student at UDS who built this platform
@@ -87,19 +87,19 @@ export default function About() {
               <div style={styles.contactLinks}>
                 <a href="mailto:alhassansaeed2005@gmail.com"
                   style={styles.contactBtn}>
-                  📧 Email Me
+                  Email Me
                 </a>
                 <a href="https://github.com/saeedalhassan"
                   target="_blank"
                   rel="noreferrer"
                   style={{ ...styles.contactBtn, background: '#333' }}>
-                  💻 GitHub
+                  GitHub
                 </a>
                 <a href="https://wa.me/+233539091313"
                   target="_blank"
                   rel="noreferrer"
                   style={{ ...styles.contactBtn, background: '#25D366' }}>
-                  📱 WhatsApp
+                  WhatsApp
                 </a>
               </div>
             </div>
@@ -108,39 +108,20 @@ export default function About() {
 
         {/* TECH STACK */}
         <div style={{ ...styles.card, background: colors.card }}>
-          <h2 style={{ color: colors.text, marginBottom: '1rem' }}>⚙️ Built With</h2>
+          <h2 style={{ color: colors.text, marginBottom: '1rem' }}>Built With</h2>
           <div style={styles.techGrid}>
             {[
-              { name: 'React', icon: '⚛️', color: '#61DAFB' },
-              { name: 'Node.js', icon: '🟢', color: '#339933' },
-              { name: 'Express', icon: '🚀', color: '#4CAF50' },
-              { name: 'PostgreSQL', icon: '🐘', color: '#336791' },
-              { name: 'JavaScript', icon: '🟨', color: '#F7DF1E' },
-              { name: 'HTML/CSS', icon: '🎨', color: '#E34F26' }
+              { name: 'React', icon: '', color: '#61DAFB' },
+              { name: 'Node.js', icon: '', color: '#339933' },
+              { name: 'Express', icon: '', color: '#4CAF50' },
+              { name: 'PostgreSQL', icon: '', color: '#336791' },
+              { name: 'JavaScript', icon: '', color: '#F7DF1E' },
+              { name: 'HTML/CSS', icon: '', color: '#E34F26' }
             ].map(tech => (
               <div key={tech.name}
                 style={{ ...styles.techItem, background: colors.background, border: `2px solid ${tech.color}` }}>
                 <span style={{ fontSize: '1.5rem' }}>{tech.icon}</span>
                 <span style={{ color: colors.text, fontSize: '0.85rem', fontWeight: 'bold' }}>{tech.name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* STATS */}
-        <div style={{ ...styles.card, background: colors.card }}>
-          <h2 style={{ color: colors.text, marginBottom: '1rem' }}>📊 App Statistics</h2>
-          <div style={styles.statsGrid}>
-            {[
-              { label: 'Features', value: '76+', icon: '✨' },
-              { label: 'Pages', value: '15+', icon: '📄' },
-              { label: 'API Routes', value: '50+', icon: '🔌' },
-              { label: 'Built For', value: 'UDS', icon: '🎓' }
-            ].map(stat => (
-              <div key={stat.label} style={{ ...styles.statItem, background: colors.background }}>
-                <span style={{ fontSize: '2rem' }}>{stat.icon}</span>
-                <strong style={{ color: '#4CAF50', fontSize: '1.5rem' }}>{stat.value}</strong>
-                <span style={{ color: colors.subtext, fontSize: '0.85rem' }}>{stat.label}</span>
               </div>
             ))}
           </div>
@@ -161,7 +142,7 @@ export default function About() {
             "Knowledge for Service"
           </p>
           <button style={styles.homeBtn} onClick={() => navigate('/')}>
-            🏠 Go to Home
+            Go to Home
           </button>
         </div>
 

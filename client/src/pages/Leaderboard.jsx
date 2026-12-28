@@ -4,9 +4,9 @@ import { useTheme } from '../context/ThemeContext';
 import { useNavigate } from 'react-router-dom';
 
 function Medal({ rank }) {
-  if (rank === 1) return <span style={{ fontSize: '1.5rem' }}>🥇</span>;
-  if (rank === 2) return <span style={{ fontSize: '1.5rem' }}>🥈</span>;
-  if (rank === 3) return <span style={{ fontSize: '1.5rem' }}>🥉</span>;
+  if (rank === 1) return <span style={{ fontSize: '1.5rem' }}>1</span>;
+  if (rank === 2) return <span style={{ fontSize: '1.5rem' }}>2</span>;
+  if (rank === 3) return <span style={{ fontSize: '1.5rem' }}>3</span>;
   return <span style={{ color: '#999', fontWeight: 'bold', fontSize: '1rem' }}>#{rank}</span>;
 }
 
@@ -22,7 +22,7 @@ export default function Leaderboard() {
 
   if (!data) return (
     <div style={{ padding: '3rem', textAlign: 'center' }}>
-      <p style={{ fontSize: '2rem' }}>⏳</p>
+      <p style={{ fontSize: '2rem' }}></p>
       <p style={{ color: colors.subtext }}>Loading leaderboard...</p>
     </div>
   );
@@ -35,21 +35,21 @@ export default function Leaderboard() {
 
         {/* HEADER */}
         <div style={styles.header}>
-          <h2 style={{ color: colors.text, fontSize: '2rem' }}>🏆 Leaderboard</h2>
+          <h2 style={{ color: colors.text, fontSize: '2rem' }}>Leaderboard</h2>
           <p style={{ color: colors.subtext }}>Most active members of CampusEvents UDS</p>
         </div>
 
         {/* TABS */}
         <div style={styles.tabs}>
           <button
-            style={{ ...styles.tab, background: activeTab === 'organizers' ? '#e94560' : colors.card, color: activeTab === 'organizers' ? '#fff' : colors.text }}
+            style={{ ...styles.tab, background: activeTab === 'organizers' ? '#28a745' : colors.card, color: activeTab === 'organizers' ? '#fff' : colors.text }}
             onClick={() => setActiveTab('organizers')}>
-            🎯 Top Organizers
+            Top Organizers
           </button>
           <button
-            style={{ ...styles.tab, background: activeTab === 'attendees' ? '#e94560' : colors.card, color: activeTab === 'attendees' ? '#fff' : colors.text }}
+            style={{ ...styles.tab, background: activeTab === 'attendees' ? '#28a745' : colors.card, color: activeTab === 'attendees' ? '#fff' : colors.text }}
             onClick={() => setActiveTab('attendees')}>
-            ⭐ Top Attendees
+            Top Attendees
           </button>
         </div>
 
@@ -61,18 +61,18 @@ export default function Leaderboard() {
               <img src={list[1].avatar_url || `https://ui-avatars.com/api/?name=${list[1].name}&background=C0C0C0&color=fff`}
                 alt={list[1].name} style={{ ...styles.podiumAvatar, border: '3px solid #C0C0C0' }} />
               <div style={{ ...styles.podiumBase, background: '#C0C0C0', height: '80px' }}>
-                <span style={{ color: '#fff', fontWeight: 'bold' }}>🥈</span>
+                <span style={{ color: '#fff', fontWeight: 'bold' }}>2</span>
               </div>
               <p style={{ color: colors.text, fontWeight: 'bold', fontSize: '0.85rem', textAlign: 'center' }}>{list[1].name}</p>
             </div>
 
             {/* 1st place */}
             <div style={styles.podiumItem} onClick={() => navigate(`/profile/${list[0].id}`)}>
-              <div style={styles.crown}>👑</div>
+              <div style={styles.crown}></div>
               <img src={list[0].avatar_url || `https://ui-avatars.com/api/?name=${list[0].name}&background=FFD700&color=fff`}
                 alt={list[0].name} style={{ ...styles.podiumAvatar, width: '80px', height: '80px', border: '3px solid #FFD700' }} />
               <div style={{ ...styles.podiumBase, background: '#FFD700', height: '110px' }}>
-                <span style={{ color: '#fff', fontWeight: 'bold' }}>🥇</span>
+                <span style={{ color: '#fff', fontWeight: 'bold' }}>1</span>
               </div>
               <p style={{ color: colors.text, fontWeight: 'bold', textAlign: 'center' }}>{list[0].name}</p>
             </div>
@@ -82,7 +82,7 @@ export default function Leaderboard() {
               <img src={list[2].avatar_url || `https://ui-avatars.com/api/?name=${list[2].name}&background=CD7F32&color=fff`}
                 alt={list[2].name} style={{ ...styles.podiumAvatar, border: '3px solid #CD7F32' }} />
               <div style={{ ...styles.podiumBase, background: '#CD7F32', height: '60px' }}>
-                <span style={{ color: '#fff', fontWeight: 'bold' }}>🥉</span>
+                <span style={{ color: '#fff', fontWeight: 'bold' }}>3</span>
               </div>
               <p style={{ color: colors.text, fontWeight: 'bold', fontSize: '0.85rem', textAlign: 'center' }}>{list[2].name}</p>
             </div>
@@ -101,13 +101,13 @@ export default function Leaderboard() {
                 alt={person.name} style={styles.avatar} />
               <div style={styles.info}>
                 <strong style={{ color: colors.text }}>{person.name}</strong>
-                <p style={{ color: colors.subtext, margin: 0, fontSize: '0.8rem' }}>🎓 {person.role}</p>
+                <p style={{ color: colors.subtext, margin: 0, fontSize: '0.8rem' }}>{person.role}</p>
               </div>
               <div style={styles.statsRow}>
                 {activeTab === 'organizers' ? (
                   <>
                     <div style={styles.miniStat}>
-                      <strong style={{ color: '#e94560' }}>{person.events_created}</strong>
+                      <strong style={{ color: '#28a745' }}>{person.events_created}</strong>
                       <span style={{ color: colors.subtext, fontSize: '0.7rem' }}>Events</span>
                     </div>
                     <div style={styles.miniStat}>

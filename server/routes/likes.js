@@ -37,7 +37,7 @@ router.post('/like/:eventId', auth, async (req, res) => {
       if (event && event.organizer_id !== req.user.id) {
         await createNotification(
           event.organizer_id,
-          `❤️ ${userResult.rows[0].name} liked your event "${event.title}"`,
+          `${userResult.rows[0].name} liked your event "${event.title}"`,
           `/events/${req.params.eventId}`
         );
       }

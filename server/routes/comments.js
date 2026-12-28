@@ -51,14 +51,14 @@ router.post('/:eventId', auth, async (req, res) => {
       if (parentComment.rows[0] && parentComment.rows[0].user_id !== req.user.id) {
         await createNotification(
           parentComment.rows[0].user_id,
-          `💬 ${comment.name} replied to your comment`,
+          `${comment.name} replied to your comment`,
           `/events/${req.params.eventId}`
         );
       }
     } else if (event && event.organizer_id !== req.user.id) {
       await createNotification(
         event.organizer_id,
-        `💬 ${comment.name} commented on your event "${event.title}"`,
+        `${comment.name} commented on your event "${event.title}"`,
         `/events/${req.params.eventId}`
       );
     }

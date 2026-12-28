@@ -34,7 +34,7 @@ router.post('/:userId', auth, async (req, res) => {
 
       await createNotification(
         req.params.userId,
-        `👥 ${follower.rows[0].name} started following you!`,
+        `${follower.rows[0].name} started following you!`,
         `/profile/${req.user.id}`
       );
 

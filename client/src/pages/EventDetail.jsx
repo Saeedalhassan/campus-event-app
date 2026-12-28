@@ -48,14 +48,14 @@ export default function EventDetail() {
     const res = await toggleLike(id);
     setLiked(res.data.liked);
     setLikeCount(prev => res.data.liked ? prev + 1 : prev - 1);
-    toast.success(res.data.liked ? '❤️ Liked!' : 'Like removed');
+    toast.success(res.data.liked ? 'Liked!' : 'Like removed');
   };
 
   const handleSave = async () => {
     if (!user) return toast.error('Please login first');
     const res = await toggleSave(id);
     setSaved(res.data.saved);
-    toast.success(res.data.saved ? '🔖 Event saved!' : 'Event unsaved');
+    toast.success(res.data.saved ? 'Event saved!' : 'Event unsaved');
   };
 
  const handleAddComment = async (content, parentId = null) => {
@@ -91,7 +91,7 @@ export default function EventDetail() {
           <div style={styles.topRow}>
             <span style={styles.category}>{event.category}</span>
             <div style={styles.actions}>
-              <button style={{ ...styles.actionBtn, color: liked ? '#e94560' : colors.subtext }}
+              <button style={{ ...styles.actionBtn, color: liked ? '#28a745' : colors.subtext }}
                 onClick={handleLike}>
                 <Heart size={14} fill={liked ? '#e74c3c' : 'none'} />
               </button>
@@ -156,7 +156,7 @@ export default function EventDetail() {
 
           {/* COMMENTS */}
           <div style={{ ...styles.commentsSection, borderColor: colors.border }}>
-            <h3 style={{ color: colors.text }}>💬 Comments ({comments.filter(c => !c.parent_id).length})</h3>
+            <h3 style={{ color: colors.text }}>Comments ({comments.filter(c => !c.parent_id).length})</h3>
 
             {comments.filter(c => !c.parent_id).map(c => (
               <CommentItem
@@ -248,7 +248,7 @@ const styles = {
   img: { width: '100%', height: '300px', objectFit: 'cover' },
   content: { padding: '1.5rem' },
   topRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' },
-  category: { background: '#e94560', color: '#fff', padding: '4px 10px', borderRadius: '20px', fontSize: '0.8rem' },
+  category: { background: '#28a745', color: '#fff', padding: '4px 10px', borderRadius: '20px', fontSize: '0.8rem' },
   actions: { display: 'flex', gap: '0.5rem', flexWrap: 'wrap' },
   actionBtn: { background: 'none', border: '1px solid #ddd', padding: '0.4rem 0.8rem', borderRadius: '20px', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.9rem' },
   description: { margin: '1rem 0', lineHeight: '1.6' },
@@ -257,7 +257,7 @@ const styles = {
   commentsSection: { marginTop: '2rem', borderTop: '2px solid', paddingTop: '1rem' },
   comment: { padding: '1rem', borderRadius: '8px', marginBottom: '0.8rem' },
   commentHeader: { display: 'flex', justifyContent: 'space-between', marginBottom: '0.3rem' },
-  deleteComment: { background: 'none', border: 'none', color: '#e94560', cursor: 'pointer', fontSize: '0.8rem' },
+  deleteComment: { background: 'none', border: 'none', color: '#28a745', cursor: 'pointer', fontSize: '0.8rem' },
   replyBtn: { background: 'none', border: 'none', color: '#3498db', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold' },
   addComment: { marginTop: '1rem' },
   commentInput: { width: '100%', padding: '0.8rem', borderRadius: '8px', border: '1px solid', fontSize: '1rem', boxSizing: 'border-box', height: '80px', resize: 'vertical' },

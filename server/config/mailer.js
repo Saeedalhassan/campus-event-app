@@ -25,7 +25,7 @@ const sendEmail = async (toEmail, toName, subject, htmlContent) => {
 };
 
 const sendEventReminder = async (toEmail, userName, eventTitle, eventLocation, eventTime) => {
-  await sendEmail(toEmail, userName, `⏰ Reminder: ${eventTitle} is starting soon!`, `
+  await sendEmail(toEmail, userName, `Reminder: ${eventTitle} is starting soon!`, `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="background: #0d1f0d; padding: 20px; text-align: center;">
         <img src="https://res.cloudinary.com/difjtbnve/image/upload/v1782196514/uds-logo_ewm8w2.jpg" 
@@ -33,17 +33,17 @@ const sendEventReminder = async (toEmail, userName, eventTitle, eventLocation, e
         <h1 style="color: #4CAF50; margin: 0.5rem 0 0;">CampusEvents UDS</h1>
       </div>
       <div style="padding: 30px; background: #f9f9f9;">
-        <h2>Hello ${userName}! 👋</h2>
+        <h2>Hello ${userName}! </h2>
         <p>This is a reminder that an event you registered for is starting soon!</p>
         <div style="background: #fff; padding: 20px; border-radius: 10px; border-left: 4px solid #2E7D32;">
           <h3 style="color: #2E7D32;">${eventTitle}</h3>
-          <p>📍 <strong>Location:</strong> ${eventLocation}</p>
-          <p>🗓 <strong>Time:</strong> ${new Date(eventTime).toLocaleString()}</p>
+          <p><strong>Location:</strong> ${eventLocation}</p>
+          <p><strong>Time:</strong> ${new Date(eventTime).toLocaleString()}</p>
         </div>
-        <p style="margin-top: 20px;">Don't be late! See you there. 🎉</p>
+        <p style="margin-top: 20px;">Don't be late! See you there. </p>
       </div>
       <div style="background: #0d1f0d; padding: 15px; text-align: center;">
-        <p style="color: #4CAF50; margin: 0;">CampusEvents UDS — University of Development Studies</p>
+        <p style="color: #4CAF50; margin: 0;">CampusEvents UDS — University for Development Studies</p>
         <p style="color: rgba(255,255,255,0.6); margin: 0.3rem 0 0; font-size: 0.85rem;">"Knowledge for Service"</p>
       </div>
     </div>
@@ -51,7 +51,7 @@ const sendEventReminder = async (toEmail, userName, eventTitle, eventLocation, e
 };
 
 const sendWelcomeEmail = async (toEmail, userName) => {
-  await sendEmail(toEmail, userName, `Welcome to CampusEvents UDS! 🎓`, `
+  await sendEmail(toEmail, userName, `Welcome to CampusEvents UDS! `, `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="background: #0d1f0d; padding: 20px; text-align: center;">
         <img src="https://res.cloudinary.com/difjtbnve/image/upload/v1782196514/uds-logo_ewm8w2.jpg"
@@ -59,7 +59,7 @@ const sendWelcomeEmail = async (toEmail, userName) => {
         <h1 style="color: #4CAF50; margin: 0.5rem 0 0;">CampusEvents UDS</h1>
       </div>
       <div style="padding: 30px; background: #f9f9f9;">
-        <h2>Welcome, ${userName}! 🎉</h2>
+        <h2>Welcome, ${userName}! </h2>
         <p>You have successfully registered on CampusEvents UDS.</p>
         <p>You can now:</p>
         <ul>
@@ -72,7 +72,7 @@ const sendWelcomeEmail = async (toEmail, userName) => {
         <div style="text-align: center; margin-top: 30px;">
           <a href="https://campus-event-app-nine.vercel.app"
             style="background: #2E7D32; color: #fff; padding: 12px 30px; border-radius: 30px; text-decoration: none; font-weight: bold;">
-            🎓 Browse Events
+            Browse Events
           </a>
         </div>
       </div>
@@ -86,7 +86,7 @@ const sendWelcomeEmail = async (toEmail, userName) => {
 
 const sendVerificationEmail = async (toEmail, userName, token) => {
   const verifyUrl = `https://campus-event-app-nine.vercel.app/verify/${token}`;
-  await sendEmail(toEmail, userName, `✅ Verify Your Email — CampusEvents UDS`, `
+  await sendEmail(toEmail, userName, `Verify Your Email — CampusEvents UDS`, `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="background: #0d1f0d; padding: 20px; text-align: center;">
         <img src="https://res.cloudinary.com/difjtbnve/image/upload/v1782196514/uds-logo_ewm8w2.jpg"
@@ -94,13 +94,13 @@ const sendVerificationEmail = async (toEmail, userName, token) => {
         <h1 style="color: #4CAF50; margin: 0.5rem 0 0;">CampusEvents UDS</h1>
       </div>
       <div style="padding: 30px; background: #f9f9f9;">
-        <h2>Hello ${userName}! 👋</h2>
+        <h2>Hello ${userName}! </h2>
         <p>Thank you for registering on CampusEvents UDS!</p>
         <p>Please verify your email address to activate your account.</p>
         <div style="text-align: center; margin: 30px 0;">
           <a href="${verifyUrl}"
             style="background: #2E7D32; color: #fff; padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 1rem;">
-            ✅ Verify My Email
+            Verify My Email
           </a>
         </div>
         <p style="color: #999; font-size: 0.85rem;">
@@ -117,7 +117,7 @@ const sendVerificationEmail = async (toEmail, userName, token) => {
 
 const sendPasswordResetEmail = async (toEmail, userName, token) => {
   const resetUrl = `https://campus-event-app-nine.vercel.app/reset-password/${token}`;
-  await sendEmail(toEmail, userName, `🔐 Reset Your Password — CampusEvents UDS`, `
+  await sendEmail(toEmail, userName, `Reset Your Password — CampusEvents UDS`, `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="background: #0d1f0d; padding: 20px; text-align: center;">
         <img src="https://res.cloudinary.com/difjtbnve/image/upload/v1782196514/uds-logo_ewm8w2.jpg"
@@ -125,12 +125,12 @@ const sendPasswordResetEmail = async (toEmail, userName, token) => {
         <h1 style="color: #4CAF50; margin: 0.5rem 0 0;">CampusEvents UDS</h1>
       </div>
       <div style="padding: 30px; background: #f9f9f9;">
-        <h2>Hello ${userName}! 👋</h2>
+        <h2>Hello ${userName}! </h2>
         <p>We received a request to reset your password.</p>
         <div style="text-align: center; margin: 30px 0;">
           <a href="${resetUrl}"
             style="background: #2E7D32; color: #fff; padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 1rem;">
-            🔐 Reset My Password
+            Reset My Password
           </a>
         </div>
         <p style="color: #999; font-size: 0.85rem;">
@@ -138,8 +138,8 @@ const sendPasswordResetEmail = async (toEmail, userName, token) => {
         </p>
       </div>
       <div style="background: #0d1f0d; padding: 15px; text-align: center;">
-        <p style="color: #4CAF50; margin: 0;">CampusEvents UDS — University of Development Studies</p>
-        <p style="color: rgba(255,255,255,0.6); margin: 0.3rem 0 0; font-size: 0.85rem;">"Knowledge for Development"</p>
+        <p style="color: #4CAF50; margin: 0;">CampusEvents UDS — University for Development Studies</p>
+        <p style="color: rgba(255,255,255,0.6); margin: 0.3rem 0 0; font-size: 0.85rem;">"Knowledge for Service"</p>
       </div>
     </div>
   `);

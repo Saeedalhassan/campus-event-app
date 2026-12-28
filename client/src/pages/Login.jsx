@@ -75,7 +75,7 @@ export default function Login() {
             alt="UDS Logo" style={styles.logo} />
           <h2 style={{ color: colors.text, margin: '0.5rem 0 0' }}>CampusEvents UDS</h2>
           <p style={{ color: '#4CAF50', margin: '0.2rem 0 1rem', fontSize: '0.85rem' }}>
-            University of Development Studies
+            University for Development Studies
           </p>
           <p style={{ color: colors.subtext, margin: 0 }}>
             {isLogin ? 'Welcome back!' : 'Create your account'}

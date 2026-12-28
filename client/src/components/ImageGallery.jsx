@@ -149,7 +149,7 @@ const styles = {
     fontSize: '0.9rem', boxSizing: 'border-box'
   },
   uploadBtn: {
-    padding: '0.6rem 1.2rem', background: '#e94560',
+    padding: '0.6rem 1.2rem', background: '#28a745',
     color: '#fff', border: 'none', borderRadius: '5px',
     cursor: 'pointer', fontWeight: 'bold'
   },

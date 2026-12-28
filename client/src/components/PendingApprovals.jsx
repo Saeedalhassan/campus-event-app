@@ -66,7 +66,7 @@ const reject = (item) => askConfirm({
 
       {items.length === 0 && (
         <p style={{ color: colors.subtext, textAlign: 'center', padding: '2rem' }}>
-          Nothing waiting for approval 🎉
+          Nothing waiting for approval 
         </p>
       )}
 
@@ -98,11 +98,11 @@ const reject = (item) => askConfirm({
           <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.6rem', flexWrap: 'wrap' }}>
             <button onClick={() => approve(item)}
               style={{ padding: '0.5rem 1rem', background: '#2E7D32', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>
-              ✅ {isStudents ? 'Verify' : 'Approve'}
+              {isStudents ? 'Verify' : 'Approve'}
             </button>
             <button onClick={() => reject(item)}
               style={{ padding: '0.5rem 1rem', background: '#e74c3c', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>
-              ❌ Reject
+              Reject
             </button>
           </div>
 

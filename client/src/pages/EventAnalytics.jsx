@@ -108,7 +108,7 @@ export default function EventAnalytics() {
                     <div style={styles.barValue}>
                       <span style={{ color: colors.text, fontSize: '0.75rem' }}>{day.count}</span>
                     </div>
-                    <div style={{ ...styles.bar, height: `${height}%`, background: '#e94560' }} />
+                    <div style={{ ...styles.bar, height: `${height}%`, background: '#28a745' }} />
                     <div style={{ color: colors.subtext, fontSize: '0.7rem', marginTop: '0.3rem' }}>
                       {new Date(day.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                     </div>
@@ -160,5 +160,5 @@ const styles = {
   barValue: { marginBottom: '0.2rem' },
   bar: { width: '100%', borderRadius: '4px 4px 0 0', minHeight: '4px' },
   scoreContainer: { textAlign: 'center' },
-  score: { fontSize: '4rem', fontWeight: 'bold', color: '#e94560' }
+  score: { fontSize: '4rem', fontWeight: 'bold', color: '#28a745' }
 };

@@ -73,7 +73,7 @@ export default function Unions() {
   return (
     <div style={{ minHeight: '100vh', padding: '1.5rem 1rem', background: colors.background }}>
       <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-        <h2 style={{ color: colors.text }}>🤝 Unions & Groups</h2>
+        <h2 style={{ color: colors.text }}>Unions & Groups</h2>
         <p style={{ color: colors.subtext, marginBottom: '1.5rem' }}>
           Join the unions you belong to so you receive their event alerts.
         </p>
@@ -110,7 +110,7 @@ export default function Unions() {
                 <p style={{ color: colors.subtext, margin: '0.2rem 0 0', fontSize: '0.85rem' }}>{u.description}</p>
               )}
               <p style={{ color: '#4CAF50', margin: '0.3rem 0 0', fontSize: '0.8rem' }}>
-                👥 {u.member_count} members
+                {u.member_count} members
               </p>
             </div>
             <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -128,11 +128,11 @@ export default function Unions() {
                 <>
                   <button onClick={() => { setEditingId(u.id); setForm({ name: u.name, description: u.description || '' }); window.scrollTo(0, 0); }}
                     style={{ padding: '0.5rem 0.8rem', background: '#3498db', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer' }}>
-                    ✏️
+                    Edit
                   </button>
                   <button onClick={() => remove(u)}
                     style={{ padding: '0.5rem 0.8rem', background: '#e74c3c', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer' }}>
-                    🗑
+                    Delete
                   </button>
                 </>
               )}

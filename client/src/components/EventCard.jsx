@@ -26,7 +26,7 @@ export default function EventCard({ event }) {
           <img src={event.image_url} alt={event.title} style={styles.img} />
         ) : (
           <div style={{ ...styles.placeholder, background: `linear-gradient(135deg, ${catColor}, #1a1a2e)` }}>
-            <span style={styles.placeholderIcon}>🎓</span>
+            <span style={styles.placeholderIcon}></span>
           </div>
         )}
         <div style={{ ...styles.categoryBadge, background: catColor }}>
