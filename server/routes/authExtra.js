@@ -5,7 +5,8 @@ const pool = require('../config/db');
 const auth = require('../middleware/auth');
 let bcrypt;
 try { bcrypt = require('bcryptjs'); } catch (e) { bcrypt = require('bcrypt'); }
-const { sendWelcomeEmail } = require('../config/mailer');
+const { sendVerificationEmail } = require('../config/mailer');
+const crypto = require('crypto');
 
 const USER_FIELDS = `id, name, email, role, avatar_url, bio, faculty, department, level,
   index_number, phone, verification_status, verification_reason,
@@ -63,7 +64,7 @@ router.post('/register', async (req, res) => {
       `INSERT INTO users
         (name, email, password_hash, role, is_verified, faculty, department, level,
          index_number, phone, verification_status, organizer_status, profile_complete)
-       VALUES ($1,$2,$3,'student',TRUE,$4,$5,$6,$7,$8,'pending',$9,TRUE)
+       VALUES ($1,$2,$3,'student',FALSE,$4,$5,$6,$7,$8,'pending',$9,TRUE)
        RETURNING ${USER_FIELDS}`,
       [name.trim(), email, hash, faculty, department, lvl, index_number.trim(),
         phone || null, wantsOrganizer ? 'pending' : 'none']
@@ -78,10 +79,10 @@ router.post('/register', async (req, res) => {
       );
     }
 
-    try { await sendWelcomeEmail(email, name); } catch (e) { console.log('Welcome email failed'); }
-
-    const token = jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '7d' });
-    res.status(201).json({ token, user });
+   const verifyToken = crypto.randomBytes(32).toString('hex');
+   await pool.query('UPDATE users SET verification_token=$1 WHERE id=$2', [verifyToken, user.id]);
+   await sendVerificationEmail(email, name, verifyToken);
+   res.status(201).json({ message: 'Check your email and click the link before logging in.' });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -122,6 +123,21 @@ router.put('/complete-profile', auth, async (req, res) => {
       [faculty, department, lvl, index_number.trim(), phone || null, req.user.id]
     );
     res.json(result.rows[0]);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+router.post('/resend-verification', async (req, res) => {
+  try {
+    const email = (req.body.email || '').trim().toLowerCase();
+    const token = crypto.randomBytes(32).toString('hex');
+    const result = await pool.query(
+      'UPDATE users SET verification_token=$1 WHERE email=$2 AND is_verified=FALSE RETURNING name',
+      [token, email]
+    );
+    if (result.rows[0]) await sendVerificationEmail(email, result.rows[0].name, token);
+    res.json({ message: 'If that account needs verification, a new link has been sent.' });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

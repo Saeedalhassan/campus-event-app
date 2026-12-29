@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { verifyEmail } from '../services/api';
-import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 
 export default function VerifyEmail() {
   const { token } = useParams();
-  const { login } = useAuth();
   const { colors } = useTheme();
   const navigate = useNavigate();
   const [status, setStatus] = useState('verifying');
@@ -14,12 +12,11 @@ export default function VerifyEmail() {
   useEffect(() => {
     verifyEmail(token)
       .then(res => {
-        login(res.data.token, res.data.user);
         setStatus('success');
-        setTimeout(() => navigate('/'), 3000);
+        setTimeout(() => navigate('/login'), 3000);
       })
       .catch(() => setStatus('error'));
-  }, [token, login, navigate]);
+  })
 
   return (
     <div style={{ ...styles.page, background: colors.background }}>

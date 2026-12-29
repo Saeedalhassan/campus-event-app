@@ -47,11 +47,19 @@ export default function Login() {
         if (payload.body_type === 'faculty') payload.body_value = payload.faculty;
         if (payload.body_type === 'department') payload.body_value = payload.department;
       }
-      const res = isLogin ? await loginUser(payload) : await registerUser(payload);
-      login(res.data.token, res.data.user);
-      await refreshUser();
-      toast.success(isLogin ? 'Welcome back!' : 'Account created! Verification is pending.');
-      navigate('/');
+      payload.email = payload.email.trim().toLowerCase();
+if (!isLogin) {
+  const res = await registerUser(payload);
+  toast.success(res.data.message, { autoClose: 10000 });
+  setIsLogin(true);
+  setLoading(false);
+  return;
+}
+const res = await loginUser(payload);
+login(res.data.token, res.data.user);
+await refreshUser();
+toast.success('Welcome back!');
+navigate('/');
     } catch (err) { setLoading(false);
       toast.error(err.response?.data?.message || 'Something went wrong');
     }
@@ -153,6 +161,16 @@ export default function Login() {
           <p style={{ ...styles.toggle, color: colors.subtext, fontSize: '0.85rem' }}
             onClick={() => navigate('/forgot-password')}>
             Forgot password?
+            {isLogin && (
+  <p style={{ ...styles.toggle, color: colors.subtext, fontSize: '0.85rem' }}
+    onClick={async () => {
+      if (!form.email) return toast.error('Type your email first');
+      const res = await API.post('/auth/resend-verification', { email: form.email });
+      toast.info(res.data.message);
+    }}>
+    Resend verification email
+  </p>
+)}
           </p>
         )}
         <p style={{ ...styles.toggle, color: '#4CAF50' }}
