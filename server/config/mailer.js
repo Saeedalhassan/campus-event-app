@@ -145,4 +145,21 @@ const sendPasswordResetEmail = async (toEmail, userName, token) => {
   `);
 };
 
-module.exports = { sendEventReminder, sendWelcomeEmail, sendVerificationEmail, sendPasswordResetEmail };
+const sendEventAlert = async (toEmail, userName, event) => {
+  const safe = t => String(t || '').replace(/</g, '&lt;');
+  await sendEmail(toEmail, userName, `New event: ${event.title}`, `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+      <div style="background: #28a745; color: #fff; padding: 16px; text-align: center;">
+        <h2 style="margin: 0;">CampusEvents UDS</h2>
+      </div>
+      <div style="padding: 24px;">
+        <p>Hello ${safe(userName)},</p>
+        <h3>${safe(event.title)}</h3>
+        <p><strong>Venue:</strong> ${safe(event.location)}</p>
+        <p><strong>Time:</strong> ${new Date(event.start_time).toLocaleString('en-GB')}</p>
+        <a href="https://campusevents-uds.vercel.app/events/${event.id}">View event</a>
+      </div>
+    </div>`);
+};
+
+module.exports = { sendEventReminder, sendWelcomeEmail, sendVerificationEmail, sendPasswordResetEmail, sendEventAlert };

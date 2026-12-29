@@ -135,7 +135,7 @@ router.post('/', auth, async (req, res) => {
         }
       }
     }
-
+    if (req.user.role === 'admin') require('../config/audience').emailAudience(result.rows[0]);
     res.status(201).json(result.rows[0]);
   } catch (err) {
     res.status(400).json({ message: err.message });

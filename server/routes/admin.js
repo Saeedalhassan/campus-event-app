@@ -1,4 +1,4 @@
-const { getAudienceUserIds } = require('../config/audience');
+const { getAudienceUserIds, emailAudience } = require('../config/audience');
 const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
@@ -114,6 +114,7 @@ router.put('/events/:id/approve', auth, adminOnly, async (req, res) => {
         `/events/${event.id}`
       );
     }
+    emailAudience(event);
     res.json({ message: 'Event approved successfully' });
   } catch (err) {
     console.error('Approve error:', err);

@@ -47,4 +47,18 @@ async function getAudienceUserIds(audienceType, audienceValue) {
   return result.rows.map(r => r.id);
 }
 
-module.exports = { getAllowedScope, getAudienceUserIds };
+async function emailAudience(event) {
+  try {
+    const { sendEventAlert } = require('./mailer');
+    const ids = await getAudienceUserIds(event.audience_type, event.audience_value);
+    const users = await pool.query(
+      'SELECT name, email FROM users WHERE id = ANY($1) AND is_verified = TRUE AND id <> $2',
+      [ids, event.organizer_id]
+    );
+    for (const u of users.rows) await sendEventAlert(u.email, u.name, event);
+  } catch (err) {
+    console.error('Audience email failed:', err.message);
+  }
+}
+
+module.exports = { getAllowedScope, getAudienceUserIds, emailAudience };
