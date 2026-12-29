@@ -161,18 +161,20 @@ navigate('/');
           <p style={{ ...styles.toggle, color: colors.subtext, fontSize: '0.85rem' }}
             onClick={() => navigate('/forgot-password')}>
             Forgot password?
-            {isLogin && (
-  <p style={{ ...styles.toggle, color: colors.subtext, fontSize: '0.85rem' }}
-    onClick={async () => {
-      if (!form.email) return toast.error('Type your email first');
-      const res = await API.post('/auth/resend-verification', { email: form.email });
-      toast.info(res.data.message);
-    }}>
-    Resend verification email
-  </p>
-)}
-          </p>
+        </p>
         )}
+      
+       {isLogin && (
+          <p style={{ ...styles.toggle, color: colors.subtext, fontSize: '0.85rem' }}
+          onClick={async () => {
+          if (!form.email) return toast.error('Type your email first');
+          const res = await API.post('/auth/resend-verification', { email: form.email });
+          toast.info(res.data.message);
+       }}>
+           Resend verification email
+        </p>
+      )}
+        
         <p style={{ ...styles.toggle, color: '#4CAF50' }}
           onClick={() => setIsLogin(!isLogin)}>
           {isLogin ? "Don't have an account? Register" : 'Already have an account? Login'}
