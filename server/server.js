@@ -48,6 +48,7 @@ app.use('/api/follows', followsRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
 app.use('/api/unions', unionsRoutes);
 app.get('/', (req, res) => res.send('Campus Event API Running'));
+app.use('/api/push', require('./routes/push'));
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {

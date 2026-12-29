@@ -22,6 +22,7 @@ import VerificationBanner from './components/VerificationBanner';
 import CompleteProfile from './pages/CompleteProfile';
 import Unions from './pages/Unions';
 import ConfirmBox from './components/ConfirmBox';
+import EnablePush from './components/EnablePush';
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
         <BrowserRouter>
           <Navbar />
           <VerificationBanner />
+          <EnablePush />
           <ToastContainer />
           <ConfirmBox />
           <Routes>

@@ -25,3 +25,14 @@ self.addEventListener('fetch', event => {
       .catch(() => caches.match(request).then(saved => saved || caches.match('/')))
   );
 });
+
+self.addEventListener('push', event => {
+  const data = event.data.json();
+  event.waitUntil(self.registration.showNotification('CampusEvents UDS',
+    { body: data.body, icon: '/logo192.png', data: data.url }));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil(self.clients.openWindow(event.notification.data || '/'));
+});

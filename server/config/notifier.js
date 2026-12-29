@@ -11,4 +11,12 @@ const createNotification = async (userId, message, link = null) => {
   }
 };
 
+const { sendPush } = require('./push');
+const saveNotification = module.exports.createNotification;
+module.exports.createNotification = async (userId, message, link) => {
+  await saveNotification(userId, message, link);
+  const text = message.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu, '');
+  sendPush(userId, text, link).catch(e => console.error('Push:', e.message));
+};
+
 module.exports = { createNotification };
